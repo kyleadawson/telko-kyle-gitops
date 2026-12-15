@@ -1,0 +1,86 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+##############################################
+#  workflow_authoring_configuration  
+############################################# 
+#workflow_authoring_configuration.case.tos_list - object_store_name
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_tos_list_0_object_store_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.tos_list.0.object_store_name 
+      options:
+        create: true  
+#workflow_authoring_configuration.case.tos_list - connection_point_name
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_tos_list_0_connection_point_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.tos_list.0.connection_point_name 
+      options:
+        create: true  
+#workflow_authoring_configuration.case.tos_list - desktop_id 
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_tos_list_0_desktop_id  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.tos_list.0.desktop_id  
+      options:
+        create: true  
+#workflow_authoring_configuration.case.tos_list - target_environment_name 
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_tos_list_0_target_environment_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.tos_list.0.target_environment_name  
+      options:
+        create: true  
+#workflow_authoring_configuration.case.tos_list - is_default   
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_tos_list_0_is_default  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.tos_list.0.is_default  
+      options:
+        create: true  

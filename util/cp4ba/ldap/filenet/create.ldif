@@ -1,0 +1,50 @@
+#Create FileNet Admin Group
+##########################################################################
+dn: cn=P8Administrators,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: P8Administrators
+member: uid=ceadmin,ou=Users,DC=IBM,DC=COM
+member: uid=banadmin,ou=Users,DC=IBM,DC=COM
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+
+#Create Cloud Pak User Group
+##########################################################################
+dn: cn=cp4users,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: cp4users
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+
+#Create Cloud Pak Admin User
+###########################################################################
+dn: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: cp4admin
+sn: cp4admin
+uid: cp4admin
+userPassword: 
+
+#Create CPE Admin User
+###########################################################################
+dn: uid=ceadmin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: ceadmin
+sn: ceadmin
+uid: ceadmin
+userPassword: 
+
+#Create BAN Admin User
+###########################################################################
+dn: uid=banadmin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: banadmin
+sn: banadmin
+uid: banadmin
+userPassword: 

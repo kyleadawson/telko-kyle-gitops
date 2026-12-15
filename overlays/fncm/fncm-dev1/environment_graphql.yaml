@@ -1,0 +1,30 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-graphql-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################4
+# GRAPHQL
+# https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-services-graphql-parameters
+  replica_count: "1"
+  auto_scaling_enabled: "true"  
+  auto_scaling_max_replicas: "3"
+  auto_scaling_min_replicas: "2"
+  auto_scaling_target_cpu_utilization_percentage: "80"
+  resources_requests_cpu: ".5"
+  resources_requests_memory: "512Mi"
+  resources_limits_cpu: "1"
+  resources_limits_memory: "1536Mi"

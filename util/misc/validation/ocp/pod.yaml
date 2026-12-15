@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: Pod
+metadata:
+  name: telko-test-pod
+spec:
+  securityContext:
+    runAsUser: 0
+  containers:
+  - name: telko-podman
+    image: quay.io/containers/podman:latest
+    command: ["sh", "-c", "while true; do sleep 3600; done"] # Keeps the container running indefinitely
+  # imagePullSecrets:
+  # - name: telko-pod

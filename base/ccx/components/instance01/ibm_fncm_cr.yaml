@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2023. All Rights Reserved.
+##
+##US Government Users Restricted Rights - Use, duplication or
+##disclosure restricted by GSA ADP Schedule Contract with IBM Corp.
+##
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+  labels:
+    app.kubernetes.io/instance: ibm-fncm
+    app.kubernetes.io/managed-by: ibm-fncm
+    app.kubernetes.io/name: ibm-fncm
+    app.kubernetes.io/built-by: ibm-technology-expert-labs
+    app.kubernetes.io/built-with: telko
+    app.kubernetes.io/built-version: v1.7
+  

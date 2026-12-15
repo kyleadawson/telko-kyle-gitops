@@ -1,0 +1,40 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name:  ibmcloud-cluster-info
+# https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.9.0?topic=configurations-updating-cp-console-hostname-tls-secret#config
+#1) Wait for the IM pods to restart. 
+#     platform-auth-service-xxx
+#     platform-identity-management-xxx
+#     platform-identity-provider-xxx
+#     watch  "oc get pods | grep platform" 
+#2) Restart Zen pods with the following label:
+#     name=ibm-zen-operator
+#     component=usermgmt
+#         Get the usermgmt pod names.
+#             oc get pods |grep usermgmt
+#         Delete the usermgmt pods.
+#             oc delete pod <usermgmt-pod-name>
+#3) Restart any CP4BA pods to pick up new changes
+#      ODM,BAW,FileNet, etc
+data:
+  # proxy_address: ""
+  # cluster_router_https_port: '443'
+  # cluster_router_http_port: '80'
+  # im_idprovider_endpoint: 'https://platform-identity-provider.<namespace>.svc:4300'
+  cluster_address: cp-console.decisions.cp4ba.tel-aws01-ocp.com
+  # cluster_name: mycluster
+  # cluster_kube_apiserver_port: '6443'
+  # cluster_kube_apiserver_host: api.<clusterDNS>
+  cluster_address_auth: cp-console.decisions.cp4ba.tel-aws01-ocp.com
+  cluster_endpoint: 'https://cp-console.decisions.cp4ba.tel-aws01-ocp.com'
+  # im_idmgmt_endpoint: 'https://platform-identity-management.<namespace>.svc:4500'

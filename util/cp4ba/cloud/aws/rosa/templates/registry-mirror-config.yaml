@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: registry-mirror-config
+  namespace: custom-registry-mirror
+data:
+  # The bash script to check for and apply the configuration file.
+  mirror.sh: |
+    #!/bin/bash
+    
+    # This script will continuously check if the registry mirror config file exists.
+    # If not, it will create it from the mounted ConfigMap data.
+    
+    # The source file is now located in the single mounted ConfigMap volume.
+    SOURCE_FILE="/tmp/config/99-mirrors.conf"
+    DEST_DIR="/etc/containers/registries.conf.d"
+    DEST_FILE="${DEST_DIR}/99-mirrors.conf"
+    
+    # Ensure the destination directory exists
+    mkdir -p "$DEST_DIR"
+    
+    while true
+    do
+      if [ ! -f "$DEST_FILE" ]; then
+        echo "File '$DEST_FILE' not found. Copying '$SOURCE_FILE' to the destination..."
+        cp "$SOURCE_FILE" "$DEST_FILE"
+        systemctl reload crio
+        echo "File copied successfully."
+      else
+        diff "${SOURCE_FILE}" "${DEST_FILE}" >/dev/null 2>&1
+        DIFF_RETURN_VALUE=$?
+        if [ ${DIFF_RETURN_VALUE} -eq 0 ]; then
+          echo "File '$DEST_FILE' already exists and is the same as $SOURCE_FILE. No action needed."
+        else
+          echo "File '$DEST_FILE' does not match $SOURCE_FILE. Copying '$SOURCE_FILE' to the destination..."
+          cp "$SOURCE_FILE" "$DEST_FILE"
+          systemctl reload crio
+          echo "File copied successfully."
+        fi
+      fi
+      echo "Sleeping for 5 minutes (300 seconds)..."
+      sleep 300
+    done
+
+  
+  # The registries mirror configuration file content in TOML format.
+  99-mirrors.conf: |
+    # /etc/containers/registries.conf.d/99-mirrors.conf
+    
+    [[registry]]
+    location = "@REGISTRY_SOURCE_1@"
+    insecure = false
+      [[registry.mirror]]
+      location = "@PRIVATE_REGISTRY_LOCATION_1@"
+
+    [[registry]]
+    location = "@REGISTRY_SOURCE_2@"
+    insecure = false
+      [[registry.mirror]]
+      location = "@PRIVATE_REGISTRY_LOCATION_2@"
+     

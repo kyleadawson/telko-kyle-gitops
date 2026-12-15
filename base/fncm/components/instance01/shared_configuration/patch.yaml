@@ -1,0 +1,34 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-shared-configuration
+  shared_configuration:
+  #   images:
+  #     keytool_init_container:
+  #       repository: cp.icr.io/cp/cp4a/common/dba-keytool-initcontainer
+  #  sc_image_repository: cp.icr.io
+    sc_deployment_context: FNCM
+    sc_deployment_patterns: content
+  #   root_ca_secret: fncm-root-ca
+  #   sc_ecm_ltpa_secret_name: fncmdeploy01-ecm-ltpa
+    sc_deployment_type:  production
+  #   sc_fncm_license_model: OVERRIDE
+  #   sc_deployment_profile_size: OVERRIDE
+    sc_deployment_platform: "OCP"
+  #   trusted_certificate_list: []
+  #   external_tls_certificate_secret: OVERRIDE
+  #   enable_fips: false
+  #   image_pull_secrets:
+  #   - ibm-entitlement-key
+  #   sc_generate_sample_network_policies: false 

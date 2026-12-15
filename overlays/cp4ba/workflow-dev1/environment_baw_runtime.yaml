@@ -1,0 +1,126 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-baw-runtime-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+# baw_configuration
+##############################################
+#https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-workflow-runtime-workstream-services
+  instance1: "bawins1"
+  instance1_env_type:  "Production"
+  instance1_capabilities: "workflow"
+  instance1_replicas:  
+  instance1_admin_user: "bawadmin"
+  ##############################################
+  #Database Info
+  ##############################################
+  instance1_database_type: "db2"
+  instance1_database_port: "50000"
+  # instance1_database_type: "postgresql"
+  # instance1_database_port: "5432"
+  instance1_database_server_name: "api.itz-310000h2gb-6zbcgm6x.cp.fyre.ibm.com"
+  instance1_database_database_name: "BAWDB"
+
+  ##############################################
+  #Object Store Info
+  ##############################################
+  instance1_content_integration_domain_name: "P8DOMAIN"
+  instance1_content_integration_object_store_name: "BAWDOCS"
+  instance1_case_domain_name: "P8DOMAIN"
+  instance1_case_object_store_name_dos: "BAWDOS"
+
+  ##############################################
+  #Target Object Store Info(TOS)
+  ##############################################
+  instance1_case_tos_list_0_object_store_name: "bawtos"
+  instance1_case_tos_list_0_connection_point_name: "pe_conn_bawtos"
+  instance1_case_tos_list_0_desktop_id: "baw"
+  instance1_case_tos_list_0_target_environment_name: "dev_env_connection_definition"
+  instance1_case_tos_list_0_is_default: "true"
+
+  instance1_case_tos_list_1_object_store_name: "bawtos2"
+  instance1_case_tos_list_1_connection_point_name: "pe_conn_bawtos2"
+  instance1_case_tos_list_1_desktop_id: "baw2"
+  instance1_case_tos_list_1_target_environment_name: "dev_env_connection_definition2"
+  instance1_case_tos_list_1_is_default: "false"
+  
+  ##############################################
+  #Storage Info
+  ##############################################
+  instance1_storage_use_dynamic_provisioning: "true"
+  instance1_storage_existing_pvc_for_logstore: ""
+  instance1_storage_size_for_logstore: "1Gi"
+  instance1_storage_existing_pvc_for_dumpstore: ""
+  instance1_storage_size_for_dumpstore: "5Gi"
+  instance1_storage_existing_pvc_for_filestore: ""
+  instance1_storage_size_for_filestore: "1Gi"
+
+  ##############################################
+  #Workflow Server Info
+  ##############################################
+  instance1_federation_config_workflow_server_index_number_of_shards: "3"
+  instance1_federation_config_workflow_server_index_number_of_replicas: "1"
+  ##############################################
+  #Case Manager Info
+  ##############################################
+  instance1_federation_config_case_manager_object_store_name: "BAWTOS"
+  instance1_federation_config_case_manager_index_number_of_shards: "3"
+  instance1_federation_config_case_manager_index_number_of_replicas: "1"
+
+  ########################################################################
+  #Tunning Section
+  ########################################################################
+
+  ##############################################
+  #JMS Info
+  ##############################################
+  # instance1_jms_storage_size: "1Gi"
+  # instance1_jms_storage_persistent: "true"
+  # instance1_jms_resources_requests_cpu: "100m"
+  # instance1_jms_resources_requests_memory: "512Mi"
+  # instance1_jms_resources_limits_cpu: "1000m"
+  # instance1_jms_resources_limits_memory: "1Gi"
+
+  ##############################################
+  #Resources Info
+  ##############################################
+  # instance1_resources_requests_cpu: "500m"
+  # instance1_resources_requests_memory: "2048Mi"
+  # instance1_resources_limits_cpu: "2"
+  # instance1_resources_limits_memory: "3060Mi"
+
+  ##############################################
+  #Resources Init Info
+  ##############################################
+  # instance1_resources_init_requests_cpu: "200m"
+  # instance1_resources_init_requests_memory: "128Mi"
+  # instance1_resources_init_limits_cpu: "500m"
+  # instance1_resources_init_limits_memory: "512Mi"
+
+  ##############################################
+  #Resources Init Heavy Job Info
+  ##############################################
+  # instance1_resources_init_heavy_job_requests_cpu: "500m"
+  # instance1_resources_init_heavy_job_requests_memory: "512Mi"
+  # instance1_resources_init_heavy_job_limits_cpu: "1"
+  # instance1_resources_init_heavy_job_limits_memory: "2048Mi"
+
+  ##############################################
+  #AutoScaling Info
+  ##############################################
+  # instance1_autoscaling_enabled: "false"
+  # instance1_autoscaling_max_replicas: "3"
+  # instance1_autoscaling_min_replicas: "2"
+  # instance1_autoscaling_target_cpu_utilization_percentage: "80"
+

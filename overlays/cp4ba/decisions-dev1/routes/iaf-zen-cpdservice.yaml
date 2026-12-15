@@ -1,0 +1,20 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: zen.cpd.ibm.com/v1
+kind: ZenService
+metadata:
+  name: iaf-zen-cpdservice
+spec:
+  zenCustomRoute: 
+    route_host: "cpd.decisions.cp4ba.tel-aws01-ocp.com"
+    # route_reencrypt: true
+    # route_secret: "cpd-route-tls-secret"
+
+ 

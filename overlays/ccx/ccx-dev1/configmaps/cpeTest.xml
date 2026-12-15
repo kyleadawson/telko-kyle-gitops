@@ -1,0 +1,6 @@
+<server>
+    <dataSource id="OBJSTORE" jdbcProviderRef="OraJDBCDriver">
+        <properties.oracle URL="jdbc:oracle:thin:@//myoracle.example.com:1521/ORCL" 
+            user="CPE_OBJSTORE_USER" password="{xor}password_hash_here"/>
+    </dataSource>
+</server>

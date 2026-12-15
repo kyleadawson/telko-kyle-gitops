@@ -1,0 +1,73 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+#lc_ldap_server 
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.lc_ldap_server
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ldap_configuration.lc_ldap_server
+      options:
+        create: true  
+#lc_ldap_port
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.lc_ldap_port
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ldap_configuration.lc_ldap_port
+      options:
+        create: true  
+
+#lc_ldap_base_dn
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.lc_ldap_base_dn
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ldap_configuration.lc_ldap_base_dn
+      options:
+        create: true  
+
+#lc_ldap_group_base_dn
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.lc_ldap_group_base_dn
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ldap_configuration.lc_ldap_group_base_dn
+      options:
+        create: true  
+

@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+ - namespace.yaml
+ - catalog_source.yaml
+ - operator_group.yaml
+ - subscription.yaml
+ - cp4ba-metrics/subscription.yaml
+ - redis-subscription.yaml
+
+generatorOptions:
+ disableNameSuffixHash: true 

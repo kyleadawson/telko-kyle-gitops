@@ -1,0 +1,78 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-odm-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+# odm_configuration
+##############################################
+#https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-operational-decision-manager
+  ##############################################
+  #dc_odm_datasource
+  ##############################################
+  datasource_configuration_dc_odm_datasource_dc_database_type: "db2"
+  datasource_configuration_dc_odm_datasource_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  datasource_configuration_dc_odm_datasource_dc_common_database_port: "50000"
+  datasource_configuration_dc_odm_datasource_dc_common_database_name: "ODMDB"
+  datasource_configuration_dc_odm_datasource_dc_common_database_url: ""
+  datasource_configuration_dc_odm_datasource_dc_common_database_instance_secret: "cp4ba-odm-database-secret"
+  datasource_configuration_dc_odm_datasource_dc_common_ssl_enabled: "false"
+  datasource_configuration_dc_odm_datasource_dc_ssl_secret_name: ""
+  
+  ##############################################
+  #decisionServerRuntime
+  ##############################################
+  decisionServerRuntime_replicaCount: "4"
+  decisionServerRuntime_resources_requests_cpu: "500m"
+  decisionServerRuntime_resources_requests_memory: 50Mi
+  decisionServerRuntime_resources_limits_cpu: "2"
+  decisionServerRuntime_resources_limits_memory: "4096Mi"
+  decisionServerRuntime_autoscaling_enabled: "true"
+  decisionServerRuntime_autoscaling_maxReplicas: "5"
+  decisionServerRuntime_autoscaling_minReplicas: "3"
+  decisionServerRuntime_autoscaling_targetAverageUtilization: "80"
+
+  ##############################################
+  #decisionServerConsole
+  ##############################################
+  decisionServerConsole_replicaCount: "2"
+  decisionServerConsole_resources_requests_cpu: "500m"
+  decisionServerConsole_resources_requests_memory: 50Mi
+  decisionServerConsole_resources_limits_cpu: "2"
+  decisionServerConsole_resources_limits_memory: "4096Mi"
+
+  ##############################################
+  #decisionCenter
+  ##############################################
+  decisionCenter_replicaCount: "1"
+  decisionCenter_resources_requests_cpu: "500m"
+  decisionCenter_resources_requests_memory: 50Mi
+  decisionCenter_resources_limits_cpu: "2"
+  decisionCenter_resources_limits_memory: "4096Mi"
+  decisionCenter_autoscaling_enabled: "true"
+  decisionCenter_autoscaling_maxReplicas: "5"
+  decisionCenter_autoscaling_minReplicas: "3"
+  decisionCenter_autoscaling_targetAverageUtilization: "80" 
+   
+  ##############################################
+  #decisionRunner
+  ##############################################
+  decisionRunner_replicaCount: "1"
+  decisionRunner_resources_requests_cpu: "500m"
+  decisionRunner_resources_requests_memory: 50Mi
+  decisionRunner_resources_limits_cpu: "2"
+  decisionRunner_resources_limits_memory: "4096Mi"
+  decisionRunner_autoscaling_enabled: "true"
+  decisionRunner_autoscaling_maxReplicas: "5"
+  decisionRunner_autoscaling_minReplicas: "3"
+  decisionRunner_autoscaling_targetAverageUtilization: "80"

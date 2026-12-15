@@ -1,0 +1,39 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-ldap-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+##############################################
+# ldap_configuration
+##############################################
+#https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-ldap-configuration
+  lc_ldap_id: "Dafault"
+  lc_selected_ldap_type: "IBM Security Directory Server"
+  lc_ldap_server: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  lc_ldap_port: "389"
+  lc_bind_secret: ldap-bind-secret
+  lc_ldap_base_dn: "dc=ibm,dc=com"
+  lc_ldap_ssl_enabled: "false"
+  lc_ldap_ssl_secret_name: "ldap-ssl-cert"
+  lc_ldap_user_name_attribute: "*:uid"
+  lc_ldap_user_display_name_attr: cn
+  lc_ldap_group_base_dn: "ou=Groups,dc=ibm,dc=com"
+  lc_ldap_group_name_attribute: "*:cn"
+  lc_ldap_group_display_name_attr: "cn"
+  lc_ldap_group_membership_search_filter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+  lc_ldap_group_member_id_map: "groupofnames:member"
+  tds_lc_user_filter: "(&(cn=%v)(objectclass=person))"
+  tds_lc_group_filter: "(&(cn=%v)(|(objectclass=groupofnames)(objectclass=groupofuniquenames)(objectclass=groupofurls)))"     
+  scim_configuration_iam_user_unique_id_attribute: "cn"
+  scim_configuration_iam_group_unique_id_attribute: "cn"  

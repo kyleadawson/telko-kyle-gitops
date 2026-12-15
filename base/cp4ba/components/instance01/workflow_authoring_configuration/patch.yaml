@@ -1,0 +1,24 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########   IBM Business Automation Workflow Authoring configuration     ########
+  ########################################################################
+  workflow_authoring_configuration:
+    # content_integration:
+    #   domain_name: "P8DOMAIN"
+    #   object_store_name: "BAWDOCS"
+    # case:
+    #   domain_name: "P8DOMAIN"
+    #   object_store_name_dos: "BAWDOS"

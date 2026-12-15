@@ -1,0 +1,73 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+# ##############################################
+# #  bai_configuration  - navigator
+# ############################################# 
+# #bai_configuration  - Request CPU 
+  - source:
+     name: kustomize-bai-env-map
+     kind: ConfigMap
+     fieldPath: data.navigator_resources_request_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.bai_configuration.navigator.resources.requests.cpu
+      options:
+        create: true  
+# #bai_configuration  - Request Memory 
+  - source:
+     name: kustomize-bai-env-map
+     kind: ConfigMap
+     fieldPath: data.navigator_resources_request_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.bai_configuration.navigator.resources.requests.memory
+      options:
+        create: true  
+# #bai_configuration  - Limits CPU 
+  - source:
+     name: kustomize-bai-env-map
+     kind: ConfigMap
+     fieldPath: data.navigator_resources_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.bai_configuration.navigator.resources.limits.cpu
+      options:
+        create: true  
+# #bai_configuration  - Limits Memory 
+  - source:
+     name: kustomize-bai-env-map
+     kind: ConfigMap
+     fieldPath: data.navigator_resources_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.bai_configuration.navigator.resources.limits.memory
+      options:
+        create: true  

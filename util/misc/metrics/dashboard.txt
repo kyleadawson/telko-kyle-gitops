@@ -1,0 +1,102 @@
+Useful Dashboard queries
+
+
+CPU Info
+########################
+sum(kube_pod_container_resource_requests{resource="cpu"}) by (namespace)
+sum(kube_pod_container_resource_limits{resource="cpu"}) by (namespace)
+
+sum(kube_pod_resource_request{resource="cpu", namespace="cp4ba-decisions-dev1"}) by (namespace)
+sum(kube_pod_resource_limit{resource="cpu", namespace="cp4ba-decisions-dev1"}) by (namespace)
+
+Memory Info
+########################
+sum(kube_pod_resource_request{resource="memory"}) by (namespace)
+
+Pod Info
+########################
+sum(kube_pod_container_resource_requests{resource="cpu",namespace="fncm-dev1"}) by (pod) 
+
+
+All CPU Info for single namespace
+########################
+label_replace(
+  sum(
+    kube_node_status_allocatable{resource="cpu"}
+    * on(node) group_left()
+    kube_node_role{role="worker"}
+  ),
+  "legend", "CPU Available", "", ""
+) 
+or
+label_replace(
+  sum(
+    kube_pod_container_resource_requests{
+      namespace="ccx-dev1",
+      resource="cpu"
+    }
+  ),
+  "legend", "CPU Requests", "", ""
+)
+or
+label_replace(
+  sum(
+    kube_pod_container_resource_limits{
+      namespace="ccx-dev1",
+      resource="cpu"
+    }
+  ),
+  "legend", "CPU Limits", "", ""
+)
+or
+label_replace(
+  sum(
+    rate(container_cpu_usage_seconds_total{
+      namespace="ccx-dev1",
+      container!="",
+      container!="POD"
+    }[5m])
+  ),
+  "legend", "CPU Utilization", "", ""
+)
+
+All CPU Info for all worker nodes
+########################
+label_replace(
+  sum(
+    kube_node_status_allocatable{resource="cpu"}
+    * on(node) group_left()
+    kube_node_role{role="worker"}
+  ),
+  "legend", "CPU Available", "", ""
+)
+or
+label_replace(
+  sum(
+    kube_pod_container_resource_requests{resource="cpu"}
+    * on(node) group_left()
+    kube_node_role{role="worker"}
+  ),
+  "legend", "CPU Requests", "", ""
+)
+or
+label_replace(
+  sum(
+    kube_pod_container_resource_limits{resource="cpu"}
+    * on(node) group_left()
+    kube_node_role{role="worker"}
+  ),
+  "legend", "CPU Limits", "", ""
+)
+or
+label_replace(
+  sum(
+    rate(container_cpu_usage_seconds_total{
+      container!="",
+      container!="POD"
+    }[5m])
+    * on(node) group_left()
+    kube_node_role{role="worker"}
+  ),
+  "legend", "CPU Utilization", "", ""
+)

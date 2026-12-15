@@ -1,0 +1,89 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+##############################################
+#  baw_configuration - Federation 
+############################################# 
+#baw_configuration_instance1_federation_config_workflow_server - index_number_of_shards
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_federation_config_workflow_server_index_number_of_shards
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.federation_config.workflow_server.index_number_of_shards
+      options:
+        create: true  
+#baw_configuration_instance1_federation_config_workflow_server - index_number_of_replicas
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_federation_config_workflow_server_index_number_of_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.federation_config.workflow_server.index_number_of_replicas
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Case Manager Info
+############################################# 
+#baw_configuration_instance1_federation_config_case_manager - object_store_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_federation_config_case_manager_object_store_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.federation_config.case_manager.0.object_store_name
+      options:
+        create: true 
+#baw_configuration_instance1_federation_config_case_manager - index_number_of_shards
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_federation_config_case_manager_index_number_of_shards
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.federation_config.case_manager.0.index_number_of_shards
+      options:
+        create: true 
+#baw_configuration_instance1_federation_config_case_manager - index_number_of_replicas
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_federation_config_case_manager_index_number_of_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.federation_config.case_manager.0.index_number_of_replicas
+      options:
+        create: true 

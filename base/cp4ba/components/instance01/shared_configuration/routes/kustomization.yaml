@@ -1,0 +1,47 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - target:
+      group: icp4a.ibm.com
+      version: v1
+      kind: ICP4ACluster
+      name: icp4adeploy01
+    path: patch.yaml   
+
+replacements:
+#sc_deployment_hostname_suffix 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_deployment_hostname_suffix
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.sc_deployment_hostname_suffix
+      options:
+        create: true  
+#external_tls_certificate_secret 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.external_tls_certificate_secret
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.external_tls_certificate_secret
+      options:
+        create: true  

@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: log-cleanup-cpe-logstore
+  labels:
+    app: log-cleanup
+spec:
+  schedule: "0 0 * * *"           # runs daily at midnight UTC — adjust as needed
+  concurrencyPolicy: Forbid        # skip a run if the previous one is still going
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 300   # auto-delete the Job resource 5 min after completion
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: log-cleanup
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: log-cleanup
+              image: busybox:1.36
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  echo "Starting log cleanup under ${LOG_ROOT_DIR}"
+                  echo "Deleting .log files older than ${RETENTION_DAYS} day(s)..."
+                  find "${LOG_ROOT_DIR}" -type f -name "*.log" -mtime +${RETENTION_DAYS} -print -delete
+                  echo "Removing directories older than ${DIR_RETENTION_DAYS} day(s)..."
+                  find "${LOG_ROOT_DIR}" -mindepth 1 -type d -mtime +${DIR_RETENTION_DAYS} -print -delete
+                  echo "Removing empty directories..."
+                  find "${LOG_ROOT_DIR}" -mindepth 1 -type d -empty -print -delete
+                  echo "Cleanup complete."
+              env:
+                # --- Customise these values ---
+                - name: LOG_ROOT_DIR
+                  value: "/opt/ibm/wlp/usr/servers/defaultServer/logs"         # root folder to search (must be under the mount path)
+                - name: RETENTION_DAYS
+                  value: "7"               # delete .log files older than this many days
+                - name: DIR_RETENTION_DAYS
+                  value: "30"              # delete directories older than this many days
+              volumeMounts:
+                - name: log-volume
+                  mountPath: /opt/ibm/wlp/usr/servers/defaultServer/logs      # adjust if LOG_ROOT_DIR lives deeper
+          volumes:
+            - name: log-volume
+              persistentVolumeClaim:
+                claimName: cpe-logstore     # <-- set your PVC name here

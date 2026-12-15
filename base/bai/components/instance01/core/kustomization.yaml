@@ -1,0 +1,44 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: InsightsEngine
+
+replacements:
+#appVersion
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.appVersion
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.appVersion
+      options:
+        create: true  
+#release
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.appVersion
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - metadata.labels.release
+      options:
+        create: true  

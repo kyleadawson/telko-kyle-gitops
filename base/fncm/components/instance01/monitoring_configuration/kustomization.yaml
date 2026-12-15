@@ -1,0 +1,59 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+#mon_enable_plugin_pch
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.monitoring_configuration_mon_enable_plugin_pch
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.monitoring_configuration.mon_enable_plugin_pch
+      options:
+        create: true  
+#mon_enable_plugin_mbean
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.monitoring_configuration_mon_enable_plugin_mbean
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.monitoring_configuration.mon_enable_plugin_mbean
+      options:
+        create: true  
+#collectd_disable_host_monitoring
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.monitoring_configuration_collectd_disable_host_monitoring
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.monitoring_configuration.collectd_disable_host_monitoring
+      options:
+        create: true  
+
+        

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: registry-mirror-daemonset
+  namespace: custom-registry-mirror
+spec:
+  selector:
+    matchLabels:
+      app: registry-mirror-daemonset
+  template:
+    metadata:
+      labels:
+        app: registry-mirror-daemonset
+    spec:
+      serviceAccountName: registry-mirror-sa
+      tolerations:
+      - key: "node-role.kubernetes.io/infra"
+        operator: "Exists"
+        effect: "NoSchedule"
+      nodeSelector:
+        node-role.kubernetes.io/worker: ""
+      containers:
+      - name: registry-mirror-daemonset
+        image: registry.access.redhat.com/ubi9/ubi
+        command: ["/tmp/config/mirror.sh"]
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - name: registries-conf-d
+          mountPath: /etc/containers/registries.conf.d
+        - name: mirror-config
+          mountPath: /tmp/config
+      volumes:
+      - name: registries-conf-d
+        hostPath:
+          path: /etc/containers/registries.conf.d
+      - name: mirror-config
+        configMap:
+          name: registry-mirror-config
+          defaultMode: 0755

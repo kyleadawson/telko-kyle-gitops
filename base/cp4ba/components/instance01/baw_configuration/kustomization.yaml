@@ -1,0 +1,199 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+##############################################
+#  baw_configuration - Base 
+############################################# 
+#baw_configuration  - instance1
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.name
+      options:
+        create: true  
+#baw_configuration_instance1  - env_type
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_env_type
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.env_type
+      options:
+        create: true  
+#baw_configuration_instance1  - capabilities
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_capabilities
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.capabilities
+      options:
+        create: true  
+#baw_configuration_instance1  - admin_user
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_admin_user
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.admin_user
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Database
+############################################# 
+#baw_configuration_instance1_database  - type
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_database_type
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.database.type
+      options:
+        create: true  
+#baw_configuration_instance1_database  - server_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_database_server_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.database.server_name
+      options:
+        create: true  
+#baw_configuration_instance1_database  - database_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_database_database_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.database.database_name
+      options:
+        create: true  
+#baw_configuration_instance1_database  - port
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_database_port
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.database.port
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Object Store 
+############################################# 
+#baw_configuration_instance1_content_integration  - domain_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_content_integration_domain_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.content_integration.domain_name
+      options:
+        create: true  
+#baw_configuration_instance1_content_integration  - object_store_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_content_integration_object_store_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.content_integration.object_store_name
+      options:
+        create: true  
+#baw_configuration_instance1_case_domain_name  - domain_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_domain_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.case.domain_name
+      options:
+        create: true  
+#baw_configuration_instance1_case  - object_store_name_dos
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_object_store_name_dos
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.case.object_store_name_dos
+      options:
+        create: true 
+##############################################
+#  baw_configuration - Storage Info
+############################################# 
+#baw_configuration_instance1_storage  - use_dynamic_provisioning
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_storage_use_dynamic_provisioning
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.storage.use_dynamic_provisioning
+      options:
+        create: true  

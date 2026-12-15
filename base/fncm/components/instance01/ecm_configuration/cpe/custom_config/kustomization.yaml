@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Carlos Rueda carlos.rueda.carrasco@ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+  ##############################################
+  #instance01-cpe - custom_confimap.name
+  - source:
+      name: kustomize-cpe-env-map
+      kind: ConfigMap
+      fieldPath: data.custom_configmap_name
+    targets:
+      - select:
+          name: fncmdeploy01
+          kind: FNCMCluster
+        fieldPaths:
+          - spec.ecm_configuration.cpe.cpe_production_setting.custom_configmap.0.name
+        options:
+          create: true

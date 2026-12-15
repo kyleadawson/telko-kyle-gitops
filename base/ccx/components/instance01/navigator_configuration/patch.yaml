@@ -1,0 +1,31 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  shared_configuration:
+    sc_content_initialization:
+      ban: false
+  content_optional_components:
+    ban: true
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-navigator-parameters
+  navigator_configuration:
+    # replica_count: 1
+  #   ban_secret_name: ibm-ban-secret
+  #   icn_production_setting:
+  #     jvm_customize_options: 
+  #     allow_remote_plugins_via_http: true
+  #   monitor_enabled: true
+  #   logging_enabled: false
+  #   icn_jndids_name: ECMClientDS
+  #   icn_schema: ICNDB
+  #   icn_table_space: ICNDB

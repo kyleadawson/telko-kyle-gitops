@@ -1,0 +1,12 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+#Supports Up to 50 Entries(Continuous order not required)
+BAW_1_ROLE_NAMES='["tw_admins","tw_authors"]'
+BAW_1_LDAP_GROUP_MEMBER=CP4Administrators

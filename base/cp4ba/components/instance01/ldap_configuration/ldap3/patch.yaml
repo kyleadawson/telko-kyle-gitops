@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ldap_configuration_3:
+    # lc_ldap_id: 32
+    # lc_selected_ldap_type: "IBM Security Directory Server"
+    # lc_ldap_server: 
+    # lc_ldap_port: 
+    # lc_bind_secret: ldap-bind-secret
+    # lc_ldap_base_dn: 
+    lc_ldap_ssl_enabled: false
+    # lc_ldap_ssl_secret_name:
+    # lc_ldap_user_name_attribute: "*:uid"
+    # lc_ldap_user_display_name_attr: cn
+    # lc_ldap_group_base_dn: 
+    # lc_ldap_group_name_attribute: "*:cn"
+    # lc_ldap_group_display_name_attr: "cn"
+    # lc_ldap_group_membership_search_filter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+    # lc_ldap_group_member_id_map: "groupofnames:member"
+    # # lc_ldap_recursive_search: false
+    # # lc_enable_pagination: false

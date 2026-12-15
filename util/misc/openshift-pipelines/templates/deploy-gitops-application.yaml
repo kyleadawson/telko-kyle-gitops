@@ -1,0 +1,101 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name:  deploy-gitops-application-task
+  namespace: @NAMESPACE@
+spec:
+  params:
+    - name: GIT_HOST
+      type: string
+    - name: GIT_ORG
+      type: string      
+    - name: GIT_PROJECT
+      type: string
+    - name: GIT_USERNAME
+      type: string
+    - name: GIT_TOKEN
+      type: string
+    - name: GITOPS_APP_YAML
+      type: string
+  steps:
+    - computeResources: {}
+      image: 'quay.io/containers/podman:latest'
+      name: deploy-operator
+      script: |
+        echo "Install required tools : git which wget"
+        echo "##################################################"
+        yum -y install git which wget  1>/dev/null 2>/dev/null
+        echo "Complete!" 
+        echo "" 
+        echo "Install required tools : oc kubectl"
+        echo "##################################################"
+        wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.18/openshift-client-linux.tar.gz 1> /dev/null 2> /dev/null 
+        tar xvf openshift-client-linux.tar.gz 1> /dev/null 2> /dev/null 
+        mv oc kubectl /usr/local/bin        
+        chmod -fR  777  /usr/local/bin
+        echo "Complete!" 
+        echo "" 
+        echo "Cloning Telko GIT Repository : $(params.GIT_PROJECT)"
+        echo "##################################################"
+        mkdir -p /opt/ibm
+        cd /opt/ibm/
+        git clone https://$(params.GIT_USERNAME):$(params.GIT_TOKEN)@$(params.GIT_HOST)/$(params.GIT_ORG)/$(params.GIT_PROJECT)/
+        mv /opt/ibm/$(params.GIT_PROJECT) /opt/ibm/telko
+        chmod -fR 777 /opt/ibm
+        echo "Complete!" 
+        echo ""
+        echo "Deploying GitOps Application - $(params.GITOPS_APP_YAML)"
+        echo "##################################################"
+        su podman -c "cd /opt/ibm/telko/ ; oc apply -f $(params.GITOPS_APP_YAML) "
+        echo "Complete!" 
+        echo ""
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: deploy-gitops-application
+  namespace: @NAMESPACE@
+spec:
+  params:
+    - default: "@GIT_HOST@"
+      description: GIT Host
+      name: GIT_HOST
+      type: string
+    - default: "@GIT_ORG@"
+      description: GIT Org
+      name: GIT_ORG
+      type: string        
+    - default: "@GIT_PROJECT@"
+      description: GIT Project
+      name: GIT_PROJECT
+      type: string  
+    - default: ""
+      description: GIT Username to pull Project
+      name: GIT_USERNAME
+      type: string
+    - default: ""
+      description: GIT Token to pull Project
+      name: GIT_TOKEN
+      type: string
+    - default: ''
+      description: GitOps Application Yaml
+      name: GITOPS_APP_YAML
+      type: string
+  tasks:
+    - name: deploy-gitops-application-task
+      params:
+        - name: GIT_HOST
+          value: "$(params.GIT_HOST)"
+        - name: GIT_ORG
+          value: "$(params.GIT_ORG)"
+        - name: GIT_PROJECT
+          value: "$(params.GIT_PROJECT)"
+        - name: GIT_USERNAME
+          value: "$(params.GIT_USERNAME)"
+        - name: GIT_TOKEN
+          value: "$(params.GIT_TOKEN)"
+        - name: GITOPS_APP_YAML
+          value: "$(params.GITOPS_APP_YAML)"
+      taskRef:
+        kind: Task
+        name: deploy-gitops-application-task

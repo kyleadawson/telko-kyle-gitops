@@ -1,0 +1,195 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########   IBM Business Automation Workflow configuration       ########
+  ########################################################################
+  baw_configuration:
+  - name: OVERRIDE 
+    # service_type: "Route"
+    # hostname: ""
+    # port: 443
+    # nodeport: 30026
+    # env_type: "Production"
+    # capabilities: "workflow"
+    # replicas: 1
+    # admin_user: "bawadmin"
+    # admin_secret_name: "{{ meta.name }}-instance1-baw-admin-secret"
+    # monitor_enabled: false
+    # logging_enabled: false
+    # mon_elastic_search_index_prefix: ""
+    # full_text_search:
+    #   enable: false
+    # elasticsearch:
+    #   endpoint:
+    #   admin_secret_name:
+    # security_context:
+    #   selinux_options:
+    #   fs_groupchangepolicy:
+    # deployment_profile_size: "small"
+    # customized_portal_endpoint: ""
+    # external_connection_timeout: ""
+    # external_tls_secret:
+    # external_tls_ca_secret:
+    # tls:
+    #   tls_secret_name:
+    #   tls_trust_list:
+    #   tls_trust_store:
+    # image:
+    #   repository: cp.icr.io/cp/cp4a/baw/workflow-server
+    #   # tag: "24.0.0-IF003"
+    #   # pull_policy: IfNotPresent
+    # upgrade_job:
+    #   repository: cp.icr.io/cp/cp4a/baw/workflow-server-dbhandling
+    #   tag: "24.0.0-IF003"
+    #   pull_policy: IfNotPresent
+    #   trace_specification: ""
+    database:
+      # enable_ssl: false
+      # db_cert_secret_name: ""
+      # type: "db2"
+      # server_name: "9.46.193.85"
+      # database_name: "BAWDB"
+      secret_name: "ibm-baw-wfs-server-db-secret"
+      port: "OVERRIDE"
+      # secret_name: ibm-baw-wfs-server-db-secret
+    #   current_schema: ""
+    #   use_custom_jdbc_drivers: false
+    #   custom_jdbc_pvc: ""
+    #   jdbc_driver_files: ""
+    #   cm_max_pool_size: 200
+    #   dbcheck:
+    #     wait_time: 900
+    #     interval_time: 15
+    #   hadr:
+    #     standbydb_host: ""
+    #     standbydb_port: ""
+    #     retryinterval:
+    #     maxretries:
+    # workflow_center:
+    #   url: ""
+    #   secret_name: ""
+    #   heartbeat_interval: 30
+    #   webpd_url: ""
+    # content_integration:
+    #   init_job_image:
+    #     repository: cp.icr.io/cp/cp4a/baw/iaws-ps-content-integration
+    #     tag: "24.0.0-IF003"
+    #     pull_policy: IfNotPresent
+    #   domain_name: "P8DOMAIN"
+    #   object_store_name: "BAWINS1DOCS"
+    #   cpe_admin_secret: ""
+    # case:
+    #   init_job_image:
+    #     repository: cp.icr.io/cp/cp4a/baw/workflow-server-case-initialization
+    #     tag: "24.0.0-IF003"
+    #     pull_policy: IfNotPresent
+    #   domain_name: "P8DOMAIN"
+    #   object_store_name_dos: "BAWINS1DOS"
+    #   network_shared_directory_pvc: "{{ navigator_configuration.datavolume.existing_pvc_for_icn_pluginstore.name
+    #     | default('icn-pluginstore', true) }}"
+    #   custom_package_names: ""
+    #   custom_extension_names: ""
+    #   cpe_metadata_cache_time_to_live: ""
+    #   jvm_customize_options: ""
+    # jms:
+    #   storage:
+    #     persistent: true
+    #     size: "1Gi"
+    #     use_dynamic_provisioning: true
+    #     access_modes:
+    #     - ReadWriteOnce
+    #     storage_class: "{{ shared_configuration.storage_configuration.sc_fast_file_storage_classname
+    #       }}"
+    # probe:
+    #   ws:
+    #     liveness_probe:
+    #       initial_delay_seconds: 300
+    #       period_seconds: 10
+    #       timeout_seconds: 10
+    #       failure_threshold: 3
+    #       success_threshold: 1
+    #     readinessProbe:
+    #       initial_delay_seconds: 240
+    #       period_seconds: 5
+    #       timeout_seconds: 5
+    #       failure_threshold: 6
+    #       success_threshold: 1
+    #     startup_probe:
+    #       period_seconds: 5
+    #       timeout_seconds: 10
+    #       failure_threshold: 80
+    #       success_threshold: 1
+    # logs:
+    #   console_format: "json"
+    #   console_log_level: "INFO"
+    #   console_source: "message,trace,accessLog,ffdc,audit"
+    #   message_format: "SIMPLE"
+    #   trace_format: "ENHANCED"
+    #   trace_specification: "*=info"
+    #   max_files: 10
+    #   max_filesize: 50
+    # audit_log:
+    #   enable: false
+    #   pvc_name: ""
+    #   pvc_size: 2Gi
+    #   file_name: bawaudit.log
+    #   rollover_size: 100
+    #   verbose: true
+    #   max_historical_files: 5
+    # storage:
+    #   use_dynamic_provisioning: true
+    #   existing_pvc_for_logstore: ""
+    #   size_for_logstore: "1Gi"
+    #   existing_pvc_for_dumpstore: ""
+    #   size_for_dumpstore: "5Gi"
+    #   existing_pvc_for_filestore: ""
+    #   size_for_filestore: "1Gi"
+    # environment_config:
+    #   timezone: "Etc/UTC"
+    #   show_task_prioritization_service_toggle: false
+    #   always_run_task_prioritization_service: false
+    #   csrf:
+    #     origin_allowlist:
+    #     referer_allowlist:
+    #     user_agent_keyword_allow_list_for_old_restapi_csrf_check: "java,wink client,httpclient,curl,jersey,httpurlconnection"
+    #     check_xsrf_for_old_restapi: true
+    #   content_security_policy_additional_origins: []
+    #   content_security_policy_additional_default_src: []
+    #   content_security_policy_additional_script_src: []
+    #   content_security_policy_additional_frame_src: []
+    #   content_security_policy_additional_object_src: []
+    #   content_security_policy_additional_connect_src: []
+    #   content_security_policy_additional_frame_ancestor: []
+    #   content_security_policy_additional_img_src: []
+    #   content_security_policy_additional_font_src: []
+    #   content_security_policy_additional_style_src: []
+    # jvm_customize_options:
+    # liberty_custom_xml:
+    # custom_xml_secret_name:
+    # lombardi_custom_xml_secret_name:
+    # business_event:
+    #   enable: false
+    #   enable_task_record: true
+    #   enable_task_api: false
+    #   subscription:
+    #   - {'app_name': '*', 'version': '*', 'component_type': '*', 'component_name': '*',
+    #     'element_type': '*', 'element_name': '*', 'nature': '*'}
+    # node_affinity:
+    #   deploy_arch: []
+    #   custom_node_selector_match_expression: []
+    # custom_annotations: {}
+    # custom_labels: {}
+    # seccomp_profile:
+    

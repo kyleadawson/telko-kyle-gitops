@@ -1,0 +1,113 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+##########################################
+# ibm_cp4ba_cr_instance01.yaml overrides
+##########################################
+#instance01-database_servername - dc_database_type
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_gcd_datasource_database_type
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_gcd_datasource.dc_database_type
+      options:
+        create: true  
+#instance01 - dc_ssl_enabled
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_ssl_enabled
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_ssl_enabled
+      options:
+        create: true  
+#instance01-database_servername - dc_gcd_datasource
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_gcd_datasource_database_servername
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_gcd_datasource.database_servername
+      options:
+        create: true  
+        
+#instance01-database_port - dc_gcd_datasource
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_gcd_datasource_database_port
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_gcd_datasource.database_port
+      options:
+        create: true  
+#instance01-database_name - dc_gcd_datasource
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_gcd_datasource_database_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_gcd_datasource.database_name
+      options:
+        create: true  
+#instance01-database_ssl_secret_name - dc_gcd_datasource
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_gcd_database_ssl_secret_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_gcd_datasource.database_ssl_secret_name
+      options:
+        create: true 
+#instance01-dc_oracle_gcd_jdbc_url - dc_oracle_gcd_jdbc_url
+  # - source:
+  #     name: kustomize-filenet-env-map
+  #     kind: ConfigMap
+  #     fieldPath: data.dc_oracle_gcd_jdbc_url
+  #   targets:
+  #   - select:
+  #       name: icp4adeploy01
+  #       kind: ICP4ACluster
+  #     fieldPaths: 
+  #     - spec.datasource_configuration.dc_gcd_datasource.dc_oracle_gcd_jdbc_url
+  #     options:
+  #       create: true

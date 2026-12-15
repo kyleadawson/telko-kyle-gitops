@@ -1,0 +1,155 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - target:
+      group: icp4a.ibm.com
+      version: v1
+      kind: ICP4ACluster
+      name: icp4adeploy01
+    path: add.yaml
+
+replacements:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################
+  #instance01-dc_cpe_datasource - dc_database_type
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_database_type
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.dc_database_type
+        options:
+          create: true
+  #instance01-dc_cpe_datasource - database_servername
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_database_servername
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.database_servername
+        options:
+          create: true
+  #instance01-dc_cpe_datasource  - database_port
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_database_port
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.database_port
+        options:
+          create: true
+  #instance01-dc_cpe_datasource  - database_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_database_name
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.database_name
+        options:
+          create: true
+  #iinstance01-dc_cpe_datasource  - dc_os_label
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_os_label
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.dc_os_label
+        options:
+          create: true
+
+  #instance01-dc_cpe_datasource  - database_ssl_secret_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_database_ssl_secret_name
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.database_ssl_secret_name
+        options:
+          create: true
+  #instance01-dc_cpe_datasource - dc_common_os_datasource_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_common_cpe_datasource_name
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.dc_common_cpe_datasource_name
+        options:
+          create: true
+  #instance01-dc_cpe_datasource - dc_common_os_xa_datasource_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_common_cpe_xa_datasource_name
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.dc_common_cpe_xa_datasource_name
+        options:
+          create: true
+  #instance01-dc_cpe_datasource  - dc_common_conn_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_cpe_datasource_2_common_conn_name
+    targets:
+      - select:
+          name: icp4adeploy01
+          kind: ICP4ACluster
+        fieldPaths:
+          - spec.datasource_configuration.dc_cpe_datasources.1.dc_common_conn_name
+        options:
+          create: true
+#instance01-dc_cpe_datasource  - dc_oracle_gcd_jdbc_url
+  # - source:
+  #     name: kustomize-filenet-env-map
+  #     kind: ConfigMap
+  #     fieldPath: data.dc_cpe_datasource_2_dc_oracle_gcd_jdbc_url
+  #   targets:
+  #   - select:
+  #       name: icp4adeploy01
+  #       kind: ICP4ACluster
+  #     fieldPaths:
+  #     - spec.datasource_configuration.dc_cpe_datasources.1.dc_oracle_gcd_jdbc_url
+  #     options:
+  #       create: true     

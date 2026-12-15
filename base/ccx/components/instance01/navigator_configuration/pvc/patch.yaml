@@ -1,0 +1,29 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  #https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-navigator-parameters
+  navigator_configuration:
+    datavolume:
+      # existing_pvc_for_icn_cfgstore:
+      #   name: "icn-cfgstore"
+      #   size: 1Gi
+      # existing_pvc_for_icn_pluginstore:
+      #   name: "icn-pluginstore"
+      #   size: 1Gi
+      # existing_pvc_for_icnvw_cachestore:
+      #   name: "icn-vw-cachestore"
+      #   size: 1Gi
+      # existing_pvc_for_icnvw_logstore:
+      #   name: "icn-vw-logstore"
+      #   size: 1Gi

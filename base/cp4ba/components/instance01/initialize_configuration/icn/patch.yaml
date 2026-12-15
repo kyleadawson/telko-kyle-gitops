@@ -1,0 +1,37 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ######## IBM FileNet Content Manager Initialization configuration ######
+  ########################################################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-initialization
+  initialize_configuration:
+    ic_icn_init_info:
+      # icn_repos:
+      #   - add_repo_ce_wsi_url: "https://{{ meta.name }}-cpe-stateless-svc.{{ meta.namespace }}.svc:9443/wsi/FNCEWS40MTOM/"
+      #     add_repo_protocol: "FileNetP8WSI"
+      #   add_repo_id: "reppo1"   
+
+      #   add_repo_os_sym_name: "os1"
+      #   add_repo_os_dis_name: "os1"
+      #   add_repo_workflow_enable: false
+      #   add_repo_work_conn_pnt: "pe_conn_os1s:1"
+
+      # icn_desktop:
+      # - add_desktop_id: "os1"
+      #   add_desktop_name: "os1_desktop"
+      #   add_desktop_description: "This is OS1 desktop"
+      #   add_desktop_is_default: true
+      #   add_desktop_repo_id: "repo1"
+      #   add_desktop_repo_workflow_enable: false

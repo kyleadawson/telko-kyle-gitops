@@ -1,0 +1,170 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+#############################################
+#ic_icn_init_info.ic_icn_init_info
+#############################################
+#icn_repos
+#############################################
+#icn_repos - add_repo_id
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_id
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_repos.0.add_repo_id
+      options:
+        create: true
+#icn_repos - add_repo_os_sym_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_os_sym_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_repos.0.add_repo_os_sym_name
+      options:
+        create: true
+#icn_repos - add_repo_os_dis_name
+#Reuse sym_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_os_sym_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_repos.0.add_repo_os_dis_name
+      options:
+        create: true
+#icn_repos - add_repo_workflow_enable
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_workflow_enable
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_repos.0.add_repo_workflow_enable
+      options:
+        create: true
+#icn_repos - add_repo_work_conn_pnt
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_work_conn_pnt
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_repos.0.add_repo_work_conn_pnt
+      options:
+        create: true
+#############################################
+#icn_desktop
+#############################################
+#icn_desktop - add_desktop_id
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_id
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_id
+      options:
+        create: true
+#icn_desktop - add_desktop_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_name
+      options:
+        create: true
+#icn_desktop - add_desktop_description
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_description
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_description
+      options:
+        create: true
+#icn_desktop - add_desktop_is_default
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_is_default
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_is_default
+      options:
+        create: true
+#icn_desktop - add_desktop_repo_id
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_repo_id
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_repo_id
+      options:
+        create: true
+#icn_desktop - add_desktop_repo_workflow_enable
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_repo_workflow_enable
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_icn_init_info.icn_desktop.0.add_desktop_repo_workflow_enable
+      options:
+        create: true

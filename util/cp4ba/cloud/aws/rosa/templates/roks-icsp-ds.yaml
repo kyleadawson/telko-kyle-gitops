@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: roks-icsp
+  name: roks-icsp-ds
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: roks-icsp
+  template:
+    metadata:
+      labels:
+        app: roks-icsp
+    spec:
+      containers:
+      - image: quay.io/cicdtest/roks-enabler:rosa
+        imagePullPolicy: Always
+        name: roks-icsp
+        priorityClassName: openshift-user-critical
+        env: []
+        volumeMounts:
+        - name: host
+          mountPath: /host
+        securityContext:
+          privileged: true
+          runAsUser: 0
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      serviceAccountName: sa-roks-sync
+      volumes:
+      - name: host
+        hostPath:
+          path: /
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 5
+      nodeSelector:
+        node-role.kubernetes.io/worker: ""

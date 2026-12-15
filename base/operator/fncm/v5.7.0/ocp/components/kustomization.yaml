@@ -1,0 +1,123 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+##########################################
+#  
+##########################################
+replacements:
+# ClusterRoleBinding - namespace
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: cp4ba-fncms-role-binding
+        kind: ClusterRoleBinding
+      fieldPaths:
+      - subjects.0.namespace
+      options:
+        create: true  
+# OperatorGroup
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-group
+        kind: OperatorGroup
+      fieldPaths:
+      - spec.targetNamespaces.0
+      options:
+        create: true      
+
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-group
+        kind: OperatorGroup
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true   
+
+# Subscription - sourceNamespace
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-subscription
+        kind: Subscription
+      fieldPaths: 
+      - spec.sourceNamespace
+      options:
+        create: true        
+
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-subscription
+        kind: Subscription
+      fieldPaths: 
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - namespace
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-subscription
+        kind: Subscription
+      fieldPaths: 
+      - metadata.namespace
+      options:
+        create: true    
+
+# NameSpace - name
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: fncm-ns
+        kind: Namespace
+      fieldPaths: 
+      - metadata.name
+      options:
+        create: true  
+              
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: fncm-ns
+        kind: Namespace
+      fieldPaths: 
+      - metadata.labels.name
+      options:
+        create: true   

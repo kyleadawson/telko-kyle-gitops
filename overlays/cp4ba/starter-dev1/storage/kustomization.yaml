@@ -1,0 +1,34 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+generatorOptions:
+ disableNameSuffixHash: true 
+ 
+#Sealed Secrets
+#############################################
+resources:
+  - pvc/operator-shared-pvc.yaml
+
+replacements:
+#operator-shared-pvc
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: operator-shared-pvc
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false       

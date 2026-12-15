@@ -1,0 +1,37 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2026. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+ - base.yaml
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: Image
+
+replacements:
+##############################################
+#  Image - registrySources 
+############################################# 
+#registrySources - insecureRegistries 
+  - source:
+     name: kustomize-airgap-env-map
+     kind: ConfigMap
+     fieldPath: data.insecureRegistries 
+    targets:
+    - select:
+        name: cluster
+        kind: Image
+      fieldPaths: 
+        - spec.registrySources.insecureRegistries.0
+      options:
+        create: true  

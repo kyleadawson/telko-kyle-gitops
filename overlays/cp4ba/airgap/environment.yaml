@@ -1,0 +1,26 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-airgap-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  mirror_cp: "telko-quay-quay-enterprise.apps.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com/ibm-tel/cp"
+  mirror_cpopen: "telko-quay-quay-enterprise.apps.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com/ibm-tel/cpopen"
+  insecureRegistries: "telko-quay-quay-enterprise.apps.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  # mirror_cp: "tel-quay-repo-cp4ba.dev.fyre.ibm.com/ibm-tel/cp"
+  # mirror_cpopen: "tel-quay-repo-cp4ba.dev.fyre.ibm.com/ibm-tel/cpopen"
+  # insecureRegistries: "tel-quay-repo-cp4ba.dev.fyre.ibm.com"
+
+
+
+

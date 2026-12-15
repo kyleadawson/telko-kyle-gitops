@@ -1,0 +1,124 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+# dc_odm_datasource
+##############################################
+#dc_odm_datasource - dc_database_type
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_database_type
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_database_type
+      options:
+        create: true  
+#dc_odm_datasource - database_servername
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_database_servername
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.database_servername
+      options:
+        create: true  
+ #dc_odm_datasource - dc_common_database_port
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_common_database_port
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_common_database_port
+      options:
+        create: true                          
+ #dc_odm_datasource - dc_common_database_name
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_common_database_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_common_database_name
+      options:
+        create: true                          
+ #dc_odm_datasource - dc_common_database_url
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_common_database_url
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_common_database_url
+      options:
+        create: true                          
+ #dc_odm_datasource - dc_common_database_instance_secret
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_common_database_instance_secret
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_common_database_instance_secret
+      options:
+        create: true                          
+ #dc_odm_datasource - dc_common_ssl_enabled
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_common_ssl_enabled
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_common_ssl_enabled
+      options:
+        create: true                                                  
+ #dc_odm_datasource - dc_ssl_secret_name
+  - source:
+     name: kustomize-odm-env-map
+     kind: ConfigMap
+     fieldPath: data.datasource_configuration_dc_odm_datasource_dc_ssl_secret_name
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_odm_datasource.dc_ssl_secret_name
+      options:
+        create: true                                                  

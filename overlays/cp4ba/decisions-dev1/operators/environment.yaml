@@ -1,0 +1,19 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: cp4ba-operator-env
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  namespace: "cp4ba-decisions-dev1"
+
+

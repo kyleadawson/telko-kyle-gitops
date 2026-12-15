@@ -1,0 +1,50 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+ ########################################################################
+ ########             IBM Content Collector for SAP              ########
+ ########################################################################
+  content_optional_components:
+      iccsap: true
+  iccsap_configuration:
+    replica_count: 2
+    # iccsap_secret_name: "ibm-iccsap-secret"
+    # arch:
+    #   amd64: "3 - Most preferred"
+    # image:
+    #   repository: cp.icr.io/cp/cp4a/iccsap/iccsap
+    #   tag: "25.0.0"
+    #   pull_policy: IfNotPresent
+    # log:
+    #   format: json
+    # iccsap_production_setting:
+      # license: accept
+    # monitor_enabled: false
+    # logging_enabled: false
+    # storage:
+    #     storage_class: "<Required>"
+    #     size_for_logstore: 1Gi
+    # probe:
+    #   readiness:
+    #     initial_delay_seconds: 120
+    #     period_seconds: 5
+    #     timeout_seconds: 10
+    #     failure_threshold: 6
+    #   liveness:
+    #     initial_delay_seconds: 600
+    #     period_seconds: 5
+    #     timeout_seconds: 5
+    #     failure_threshold: 6
+    # image_pull_secrets:
+    #   name: "ibm-entitlement-key"

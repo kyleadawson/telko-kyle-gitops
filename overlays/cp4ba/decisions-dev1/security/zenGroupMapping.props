@@ -1,0 +1,41 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+# Default Role Names
+# Zen Roles
+# https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.14.0?topic=users-predefined-roles-permissions
+# zen_administrator_role
+# zen_user_role
+
+# BAI Roles 
+# https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=templates-setting-template-permissions
+# iaf-automation-admin
+# iaf-automation-analyst
+# iaf-automation-operator
+# iaf-automation-developer
+
+# ODM Roles
+# https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=access-managing-user-permissions 
+# odm_admin_role
+# odm_runtime_admin_role
+# odm_business_user_role
+# odm_runtime_user_role
+
+
+#Supports Up to 50 Entries(Continuous order not required)
+#########################################
+ZEN_1_GROUP_NAME="ODMAdministrators"
+ZEN_1_GROUP_DESCRIPTION="ODM Administrators Group"
+ZEN_1_GROUP_ROLE='["odm_admin_role","odm_runtime_admin_role", "odm_business_user_role", "odm_runtime_user_role"]'
+ZEN_1_GROUP_LDAP_GROUP="CP4Administrators"
+
+ZEN_2_GROUP_NAME="CP4Administrators"
+ZEN_2_GROUP_DESCRIPTION="CP4Administrators Group"
+ZEN_2_GROUP_ROLE='["zen_administrator_role","zen_user_role"]'
+ZEN_2_GROUP_LDAP_GROUP="CP4Administrators"

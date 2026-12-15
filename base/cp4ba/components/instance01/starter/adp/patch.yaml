@@ -1,0 +1,31 @@
+###############################################################################
+#
+# Licensed Materials - Property of IBM
+#
+# (C) Copyright IBM Corp. 2021, 2023. All Rights Reserved.
+#
+# US Government Users Restricted Rights - Use, duplication or
+# disclosure restricted by GSA ADP Schedule Contract with IBM Corp.
+#
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  shared_configuration:
+    sc_deployment_fncm_license: non-production
+    sc_deployment_patterns: document_processing
+    sc_optional_components: document_processing_designer,bai
+  ############################################################
+  ####   Document Processing Engine (DPE) configuration   ####
+  ####      (formerly known as Content Analyzer)          ####
+  ############################################################
+  # ca_configuration:
+  #   ocrextraction:
+  #     deep_learning_object_detection:
+  #       enabled: false
+  #   deeplearning:
+  #     gpu_enabled:  false
+  #     # nodelabel_key: 
+  #     # nodelabel_value:  

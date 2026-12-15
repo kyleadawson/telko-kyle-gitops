@@ -1,0 +1,120 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cert-kubernetes
+  labels:
+    name: cert-kubernetes
+  annotations:
+    openshift.io/description: "IBM Namespace to install and run cert-kubernetes tools"
+    openshift.io/display-name: "cert-kubernetes"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cert-kubernetes-data
+  namespace: cert-kubernetes
+spec:
+  accessModes:
+    - ReadWriteOnce  
+  storageClassName: rook-cephfs
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cert-kubernetes-pod
+  namespace: cert-kubernetes
+  labels:
+    app: cert-kubernetes-app
+spec:
+  securityContext:
+    runAsNonRoot: false
+    fsGroup: 0
+  containers:
+  - name: ubi9-container
+    image: registry.access.redhat.com/ubi9/ubi:latest
+    securityContext:
+      privileged: false
+      allowPrivilegeEscalation: true
+      runAsUser: 0
+      capabilities:
+        add:
+          - SYS_ADMIN  # Required for mount operations and user namespaces
+          - SETUID     # Required for newuidmap
+          - SETGID     # Required for newgidmap
+    env:
+    - name: OC_VERSION 
+      value: "4.20.23"
+    - name: CP4BA_VERSION
+      value: "25.0.0-IF005"
+    - name: CASE_VERSION
+      value: "4.18.1 " 
+    command: ["/bin/bash", "-c"]
+    args:
+      - |
+        cd /data
+        
+        # Install packages
+        yum -y install podman wget git jq bind-utils iputils procps-ng toolbox
+        
+        # Configure subuid/subgid for rootless podman
+        echo "Configuring user namespaces for Podman..."
+        touch /etc/subuid /etc/subgid
+        
+        # Add mappings for default user (UID 0 in container)
+        if ! grep -q "^default:" /etc/subuid 2>/dev/null; then
+          echo "default:100000:65536" >> /etc/subuid
+        fi
+        if ! grep -q "^default:" /etc/subgid 2>/dev/null; then
+          echo "default:100000:65536" >> /etc/subgid
+        fi
+        
+        # Also add for root user
+        if ! grep -q "^root:" /etc/subuid 2>/dev/null; then
+          echo "root:100000:65536" >> /etc/subuid
+        fi
+        if ! grep -q "^root:" /etc/subgid 2>/dev/null; then
+          echo "root:100000:65536" >> /etc/subgid
+        fi
+        
+        echo "User namespace configuration complete"
+        cat /etc/subuid
+        cat /etc/subgid
+        
+        # Migrate podman to use new configuration
+        podman system migrate || true
+        
+        wget --no-check-certificate https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/$OC_VERSION/openshift-client-linux-$OC_VERSION.tar.gz
+        tar xvf openshift-client-linux-$OC_VERSION.tar.gz
+        rm -fR openshift-client-linux-$OC_VERSION.tar.gz README.md
+        mv oc /usr/local/bin/oc
+        mv kubectl /usr/local/bin/kubectl
+        if [ ! -d cert-kubernetes-$CP4BA_VERSION ]; then   
+          git clone -b $CP4BA_VERSION https://github.com/icp4a/cert-kubernetes.git
+          mv cert-kubernetes cert-kubernetes-$CP4BA_VERSION    
+        fi
+        if [ ! -d ibm-cp-common-services-$CASE_VERSION ]; then
+          wget --no-check-certificate https://github.com/IBM/cloud-pak/raw/master/repo/case/ibm-cp-common-services/${CASE_VERSION}/ibm-cp-common-services-${CASE_VERSION}.tgz  &> wget-ibm-cp-common-services.log
+          tar -xvzf ibm-cp-common-services-$CASE_VERSION.tgz &>> extract-ibm-cp-common-services-$CASE_VERSION.tgz.log
+          rm -fR ibm-cp-common-services-$CASE_VERSION.tgz
+        fi
+        echo "Done ........................"
+        sleep infinity
+    ports:
+    - containerPort: 80
+    volumeMounts:
+    - name: persistent-storage
+      mountPath: /data
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "250m"
+      limits:
+        memory: "512Mi"
+        cpu: "500m"
+  volumes:
+  - name: persistent-storage
+    persistentVolumeClaim:
+      claimName: cert-kubernetes-data

@@ -1,0 +1,45 @@
+#!/bin/sh
+##########################################################
+# chkconfig: 2345 70 30
+# START BLOCK
+# description: Bring up/down quay
+# author:  Kyle Dawson (Kyle.Dawson@us.ibm.com)
+# END BLOCK
+##########################################################
+if [ "$EUID" -ne 0 ] ; then
+      echo "Please run as root!!!!!!"
+      exit 99
+fi
+rc=0
+export QUAY_VERSION=v3.16.0
+export QUAY=/opt/rh/quay
+case "$1" in
+
+  start)
+      podman run -d --replace --rm -p 80:8080 -p 443:8443  \
+      --name=quay \
+      -v $QUAY/config:/conf/stack:Z \
+      -v $QUAY/storage:/datastorage:Z \
+      registry.redhat.io/quay/quay-rhel9:${QUAY_VERSION} >> /var/log/messages.quay 2>&1
+      echo "Started QUAY" >> /var/log/messages.quay 2>&1
+      ;;
+
+  stop)
+     podman stop -t=-1 quay >> /var/log/messages.quay 2>&1
+     echo "Stopped Quay" >> /var/log/messages.quay 2>&1
+     ;;
+
+  status)
+       podman ps | grep quay-rhel
+       ;;
+
+  restart)
+       podman restart -t=-1  quay >> /var/log/messages.quay 2>&1
+       ;;
+
+   *)
+       echo $"Usage: $0 {start|stop|status|restart}"
+       rc=2
+esac
+
+exit $rc

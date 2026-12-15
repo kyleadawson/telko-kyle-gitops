@@ -1,0 +1,14 @@
+apiVersion: config.openshift.io/v1
+kind: ImageDigestMirrorSet
+metadata:
+  name: cp4ba-image-digest-mirror-set
+spec:
+  imageDigestMirrors:
+    - mirrorSourcePolicy: NeverContactSource
+      mirrors:
+        - @MIRROR_REGISTRY_CP@/@ORGANIZATION_CP@/cp
+      source: cp.icr.io/cp
+    - mirrorSourcePolicy: NeverContactSource
+      mirrors:
+        - @MIRROR_REGISTRY_CPOPEN@/@ORGANIZATION_CPOPEN@/cpopen
+      source: icr.io/cpopen

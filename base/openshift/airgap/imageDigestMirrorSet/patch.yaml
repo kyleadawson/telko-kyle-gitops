@@ -1,0 +1,23 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2026. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: config.openshift.io/v1
+kind: imageDigestMirrors
+metadata:
+  name: cp4ba-image-digest-mirror-set
+spec:
+  imageDigestMirrors:
+      - source: cp.icr.io/cp
+        mirrorSourcePolicy: NeverContactSource
+    #   mirrors:
+    #     - OVERRIDE
+      - source: icr.io/cpopen
+        mirrorSourcePolicy: NeverContactSource
+    #   mirrors:
+    #     - OVERRIDE

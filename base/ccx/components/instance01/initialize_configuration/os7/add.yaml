@@ -1,0 +1,14 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+- op: add #action
+  path: "/spec/initialize_configuration/ic_obj_store_creation/object_stores/-"
+  value: 
+    oc_cpe_obj_store_display_name: "OVERRIDE7"
+   

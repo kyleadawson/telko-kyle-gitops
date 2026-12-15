@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cs-onprem-tenant-config
+labels:
+  cs_onprem_tenant_config: "true"
+data:
+  ##comment out or remove this setting if not changing the hostname
+  #custom_hostname: <your-custom-hostname>
+  ##comment out or remove this setting if not changing the certificates
+  #custom_host_certificate_secret: custom-tls-secret

@@ -1,0 +1,28 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-baw-auth-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  #workflow_authoring_configuration
+  ##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-workflow-authoring
+  workflow_authoring_configuration_content_integration_domain_name: "P8DOMAIN"
+  workflow_authoring_configuration_content_integration_object_store_name: "bawdocs"
+  workflow_authoring_configuration_case_domain_name: "P8DOMAIN"
+  workflow_authoring_configuration_case_object_store_name_dos: "bawdos"
+  workflow_authoring_configuration_case_tos_list_0_object_store_name: "bawtos"
+  workflow_authoring_configuration_case_tos_list_0_connection_point_name: "pe_conn_bawtos"
+  workflow_authoring_configuration_case_tos_list_0_desktop_id: "baw"
+  workflow_authoring_configuration_case_tos_list_0_target_environment_name: "dev_env_connection_definition"
+  workflow_authoring_configuration_case_tos_list_0_is_default: "true"

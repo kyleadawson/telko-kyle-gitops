@@ -1,0 +1,20 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: telko-pipelines
+
+resources:
+#  - deploy-cp4ba-operator.yaml
+#  - delete-cp4ba-operator.yaml
+ - redeploy-cp4ba-operator.yaml
+
+

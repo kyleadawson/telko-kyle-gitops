@@ -1,0 +1,78 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+    
+    
+replacements:
+#############################################
+#graphql 
+#############################################
+#graphql-auto_scaling - enable
+  - source:
+      name: kustomize-graphql-env-map
+      kind: ConfigMap
+      fieldPath: data.auto_scaling_enabled
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.graphql.auto_scaling.enabled
+      options:
+        create: true  
+             
+#graphql-auto_scaling - max_replicas
+  - source:
+      name: kustomize-graphql-env-map
+      kind: ConfigMap
+      fieldPath: data.auto_scaling_max_replicas
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.graphql.auto_scaling.max_replicas
+      options:
+        create: true  
+             
+#graphql-auto_scaling - min_replicas
+  - source:
+      name: kustomize-graphql-env-map
+      kind: ConfigMap
+      fieldPath: data.auto_scaling_min_replicas
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.graphql.auto_scaling.min_replicas
+      options:
+        create: true  
+             
+#graphql-auto_scaling - target_cpu_utilization_percentage
+  - source:
+      name: kustomize-graphql-env-map
+      kind: ConfigMap
+      fieldPath: data.auto_scaling_target_cpu_utilization_percentage
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.graphql.auto_scaling.target_cpu_utilization_percentage
+      options:
+        create: true  
+        

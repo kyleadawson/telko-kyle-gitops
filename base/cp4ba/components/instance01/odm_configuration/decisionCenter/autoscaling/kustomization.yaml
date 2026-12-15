@@ -1,0 +1,74 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+      
+replacements:
+##############################################
+#decisionCenter
+#############################################
+#instance01 - auto_scaling_enable
+  - source:
+      name: kustomize-odm-env-map
+      kind: ConfigMap
+      fieldPath: data.decisionCenter_autoscaling_enabled
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.odm_configuration.decisionCenter.autoscaling.enabled
+      options:
+        create: true 
+#instance01 - auto_scaling_maxReplicas
+  - source:
+      name: kustomize-odm-env-map
+      kind: ConfigMap
+      fieldPath: data.decisionCenter_autoscaling_maxReplicas
+    targets:
+    - select: 
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.odm_configuration.decisionCenter.autoscaling.maxReplicas
+      options:
+        create: true 
+#instance01 - auto_scaling_minReplicas
+  - source:
+      name: kustomize-odm-env-map
+      kind: ConfigMap
+      fieldPath: data.decisionCenter_autoscaling_minReplicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.odm_configuration.decisionCenter.autoscaling.minReplicas
+      options:
+        create: true 
+#instance01 - auto_scaling_target_cpu_utilization_percentage
+  - source:
+      name: kustomize-odm-env-map
+      kind: ConfigMap
+      fieldPath: data.decisionCenter_autoscaling_targetAverageUtilization
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.odm_configuration.decisionCenter.autoscaling.targetAverageUtilization
+      options:
+        create: true 

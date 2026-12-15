@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-ier-env-masp
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  #https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-enterprise-records-parameters
+  ##############################################
+  #Tunning
+  ##############################################
+  ier_replica_count: "2"
+  ier_resources_requests_cpu: "1"
+  ier_resources_requests_memory: "1024Mi"
+  ier_resources_limits_cpu: "1"
+  ier_resources_limits_memory: "1024Mi"
+  ##############################################
+  #Autos Scaling
+  ##############################################
+  ier_auto_scaling_enabled:  "true"
+  ier_auto_scaling_max_replicas: "3"
+  ier_auto_scaling_min_replicas: "2"
+  ier_auto_scaling_target_cpu_utilization_percentage: "80"

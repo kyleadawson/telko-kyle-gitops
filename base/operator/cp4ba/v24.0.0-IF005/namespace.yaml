@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: "cp4ba-ns"
+  labels:
+    name: "cp4ba-ns"
+    app.kubernetes.io/built-by: ibm-technology-expert-labs
+    app.kubernetes.io/built-with: telko
+    app.kubernetes.io/built-version: v1.7  
+  annotations:
+    openshift.io/description: 'This project was built with telko '
+    openshift.io/display-name: cp4ba
+    openshift.io/requester: telko

@@ -1,0 +1,47 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+#appVersion
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.appVersion
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.appVersion
+      options:
+        create: true  
+#release
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.metadata_labels_release
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - metadata.labels.release
+      options:
+        create: true  
+
+
+        

@@ -1,0 +1,40 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-datasource-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################4
+# Database
+# https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-datasource-parameters
+  #ICN Database
+  dc_icn_datasource_database_type: "db2"
+  dc_icn_datasource_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_icn_datasource_database_port: "50000"
+  dc_icn_datasource_database_name: "icndb2"
+  #GCD Database
+  dc_gcd_datasource_database_type: "db2"  
+  dc_gcd_datasource_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_gcd_datasource_database_port: "50000"
+  dc_gcd_datasource_database_name: "gcddb2"
+  #Object Store 1
+  dc_os_1_datasources_database_type: "db2"
+  dc_os_1_datasources_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_os_1_datasources_database_port: "50000"
+  dc_os_1_datasources_database_name: "os1fncm"
+  dc_os_1_datasources_os_label: "os1"
+  dc_os_1_datasources_datasource_name: "FNOS1DS"
+  dc_os_1_datasources_xa_datasource_name: "FNOS1DSXA"
+  

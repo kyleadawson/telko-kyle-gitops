@@ -1,0 +1,75 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: bai-dev1
+
+resources:
+#  - operators
+#Environment Override Values
+ - environment.yaml
+ - environment_ldap.yaml
+ - environment_bai.yaml
+
+
+#Base Files
+ - ../../../base/bai
+
+generatorOptions:
+ disableNameSuffixHash: true 
+      
+components:
+#Required
+  - ../../../base/bai/components/instance01/core
+  # - ../../../base/bai/components/instance01/core/debug
+  - ../../../base/bai/components/instance01/shared_configuration
+  # - ../../../base/bai/components/instance01/shared_configuration/routes
+  # - ../../../base/bai/components/instance01/shared_configuration/debug
+  - ../../../base/bai/components/instance01/ldap_configuration
+  - ../../../base/bai/components/instance01/ldap_configuration/tds
+
+#Optional
+  # - sc_deployment_hostname_suffix
+
+#BAI  - IBM Business Automation Insights
+######################################################################
+  # - ../../../base/bai/components/instance01/bai_configuration
+  # - ../../../base/bai/components/instance01/bai_configuration/application_setup
+  # - ../../../base/bai/components/instance01/bai_configuration/business_performance_center
+  # - ../../../base/bai/components/instance01/bai_configuration/flink
+  # - ../../../base/bai/components/instance01/bai_configuration/flink_pv
+  # - ../../../base/bai/components/instance01/bai_configuration/init_image
+  # - ../../../base/bai/components/instance01/bai_configuration/management
+  # - ../../../base/bai/components/instance01/bai_configuration/settings
+  # - ../../../base/bai/components/instance01/bai_configuration/setup
+
+#BAI  - Components
+######################################################################
+  - ../../../base/bai/components/instance01/bai_configuration/ads
+  # - ../../../base/bai/components/instance01/bai_configuration/ads/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/baml
+  # - ../../../base/bai/components/instance01/bai_configuration/baml/tunning  
+  - ../../../base/bai/components/instance01/bai_configuration/bawadv
+  # - ../../../base/bai/components/instance01/bai_configuration/bawadv/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/bpmn
+  # - ../../../base/bai/components/instance01/bai_configuration/bpmn/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/content
+  # - ../../../base/bai/components/instance01/bai_configuration/content/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/icm
+  # - ../../../base/bai/components/instance01/bai_configuration/icm/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/navigator
+  # - ../../../base/bai/components/instance01/bai_configuration/navigator/tunning
+  - ../../../base/bai/components/instance01/bai_configuration/odm
+  # - ../../../base/bai/components/instance01/bai_configuration/odm/tunning
+
+#Secrets  
+######################################################################
+  - secrets/instance01

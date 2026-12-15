@@ -1,0 +1,109 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: InsightsEngine
+
+replacements:
+#sc_image_repository 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_image_repository
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.sc_image_repository
+      options:
+        create: true   
+#sc_deployment_type 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_deployment_type
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.sc_deployment_type
+      options:
+        create: true   
+#sc_deployment_license 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_deployment_license
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.sc_deployment_license
+      options:
+        create: true   
+#sc_deployment_profile_size         
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_deployment_profile_size
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.sc_deployment_profile_size
+      options:
+        create: true   
+#Storage - sc_block_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_block_storage_classname
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_block_storage_classname
+      options:
+        create: true              
+#Storage - sc_medium_file_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_medium_file_storage_classname
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_medium_file_storage_classname
+      options:
+        create: true   
+#Storage - sc_fast_file_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_fast_file_storage_classname
+      options:
+        create: true   

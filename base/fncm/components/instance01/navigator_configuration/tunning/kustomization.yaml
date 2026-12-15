@@ -1,0 +1,90 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster    
+    
+replacements:
+#############################################
+#navigator_configuration 
+#############################################
+#navigator_configuration - replica_count
+  - source:
+      name: kustomize-navigator-env-map
+      kind: ConfigMap
+      fieldPath: data.replica_count
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.navigator_configuration.replica_count
+      options:
+        create: true
+            
+#navigator-resource - requests.cpu
+  - source:
+      name: kustomize-navigator-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_requests_cpu
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.navigator_configuration.resources.requests.cpu
+      options:
+        create: true  
+             
+#navigator-resource - requests.memory
+  - source:
+      name: kustomize-navigator-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_requests_memory
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.navigator_configuration.resources.requests.memory
+      options:
+        create: true  
+             
+#navigator-resource - limits.cpu
+  - source:
+      name: kustomize-navigator-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_limits_cpu
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.navigator_configuration.resources.limits.cpu
+      options:
+        create: true  
+                  
+#navigator-resource - limits.memory
+  - source:
+      name: kustomize-navigator-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_limits_memory
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.navigator_configuration.resources.limits.memory
+      options:
+        create: true  

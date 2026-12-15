@@ -1,0 +1,34 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-bai-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  # bai_configuration
+  ##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-insights
+  content_resources_request_cpu: "200m"
+  content_resources_request_memory: "350Mi"
+  content_resources_limits_cpu: "300m"
+  content_resources_limits_memory: "500Mi"
+  
+  icm_resources_request_cpu: "200m"
+  icm_resources_request_memory: "350Mi"
+  icm_resources_limits_cpu: "300m"
+  icm_resources_limits_memory: "500Mi"
+
+  navigator_resources_request_cpu: "200m"
+  navigator_resources_request_memory: "350Mi"
+  navigator_resources_limits_cpu: "300m"
+  navigator_resources_limits_memory: "500Mi"
+  

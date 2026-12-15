@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fncm-dev1-operator
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: fncm-dev1
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: overlays/fncm/fncm-dev1/operators
+    repoURL: 'https://github.com/kyleadawson/telko-demo.git'
+    targetRevision: HEAD
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ibm-licensing
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: ibm-licensing
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: base/operator/cp4ba/v25.0.0/ibm-licensing
+    repoURL: 'https://github.com/kyleadawson/telko-demo.git'
+    targetRevision: HEAD
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true

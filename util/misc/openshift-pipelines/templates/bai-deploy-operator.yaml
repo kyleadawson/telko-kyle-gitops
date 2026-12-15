@@ -1,0 +1,118 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name:  deploy-bai-operator-task
+  namespace: @NAMESPACE@
+spec:
+  params:
+    - name: SECRET
+      type: string
+    - name: SECRET_NAMESPACE
+      type: string
+    - name: NAMESPACE
+      type: string
+    - name: OPERATOR_VERSION
+      type: string
+    - name: AIR_GAP
+      type: string
+    - name: GITOPS_APP_YAML
+      type: string
+  steps:
+    - computeResources: {}
+      image: 'quay.io/containers/podman:latest'
+      name: deploy-operator
+      script: |
+        echo "Install required tools : git which wget"
+        echo "##################################################"
+        yum -y install git which wget  1>/dev/null 2>/dev/null
+        echo "Complete!" 
+        echo ""
+        echo "Install required tools : oc kubectl"
+        echo "##################################################"
+        wget https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.18/openshift-client-linux.tar.gz 1> /dev/null 2> /dev/null 
+        tar xvf openshift-client-linux.tar.gz 1> /dev/null 2> /dev/null 
+        mv oc kubectl /usr/local/bin        
+        chmod -fR  777  /usr/local/bin
+        echo "Complete!"   
+        echo ""
+        echo "Get Parameters from Secret  : $(params.SECRET) "
+        echo "##################################################"
+        GIT_HOST=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.GIT_HOST}' | base64 --decode`
+        GIT_ORG=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.GIT_ORG}' | base64 --decode`
+        GIT_PROJECT=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.GIT_PROJECT}' | base64 --decode`
+        GIT_TOKEN=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.GIT_TOKEN}' | base64 --decode`
+        GIT_USERNAME=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.GIT_USERNAME}' | base64 --decode`
+        IBM_ENTITLEMENT_KEY=`kubectl get secret $(params.SECRET) -n $(params.SECRET_NAMESPACE) -o jsonpath='{.data.IBM_ENTITLEMENT_KEY}' | base64 --decode`
+        echo "Complete!"   
+        echo ""     
+        echo "Cloning Telko GIT Repository : ${GIT_PROJECT}"
+        echo "##################################################"
+        mkdir -p /opt/ibm
+        cd /opt/ibm/
+        echo "git clone https://${GIT_USERNAME}:XXXXXXXXXXXXX@${GIT_HOST}/${GIT_ORG}/${GIT_PROJECT}/"
+        git clone https://${GIT_USERNAME}:${GIT_TOKEN}@${GIT_HOST}/${GIT_ORG}/${GIT_PROJECT}/
+        mv /opt/ibm/${GIT_PROJECT} /opt/ibm/telko
+        chmod -fR 777 /opt/ibm
+        echo "Complete!" 
+        echo ""
+        su podman -c "export IBM_ENTITLEMENT_KEY=$(params.IBM_ENTITLEMENT_KEY);/opt/ibm/telko/util/bai/operators/install.sh $(params.OPERATOR_VERSION) $(params.NAMESPACE) $(params.AIR_GAP)"
+        echo "Complete!" 
+        echo ""
+        if [ $(params.GITOPS_APP_YAML) != "No" ] ; then
+            echo "Deploying gitops application - $(params.GITOPS_APP_YAML)"
+            echo "##################################################"
+            su podman -c "cd /opt/ibm/telko; oc apply -f $(params.GITOPS_APP_YAML)"
+            echo "Complete!" 
+            echo ""
+        fi
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: deploy-bai-operator
+  namespace: @NAMESPACE@
+spec:
+  params:
+    - default: ""
+      description: Secret that stores values
+      name: SECRET
+      type: string
+    - default: "telko-pipelines"
+      description: Namespace where Secret is located
+      name: SECRET_NAMESPACE
+      type: string
+    - default: "25.0.0"
+      description: The Case version to deploy
+      name: OPERATOR_VERSION
+      type: string
+    - default: ""
+      description: Namespace where the operator be deployed to
+      name: NAMESPACE
+      type: string
+    - default: 'No'
+      description: Is this AirGap Deployment
+      name: AIR_GAP
+      type: string
+    - default: 'No'
+      description: GitOps Application Yaml(optional)
+      name: GITOPS_APP_YAML
+      type: string
+  tasks:
+    - name: deploy-bai-operator
+      params:
+        - name: SECRET
+          value: "$(params.SECRET)"
+        - name: SECRET_NAMESPACE
+          value: "$(params.SECRET_NAMESPACE)"
+        - name: OPERATOR_VERSION
+          value: "$(params.OPERATOR_VERSION)"
+        - name: NAMESPACE
+          value: "$(params.NAMESPACE)"
+        - name: AIR_GAP
+          value: "$(params.AIR_GAP)"
+        - name: GITOPS_APP_YAML
+          value: "$(params.GITOPS_APP_YAML)"
+      taskRef:
+        kind: Task
+        name: deploy-bai-operator-task
+

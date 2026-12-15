@@ -1,0 +1,26 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ecm_configuration:
+    ########################################
+    ## Start of configuration for GraphQL ##
+    ########################################
+    graphql:
+      datavolume:
+        existing_pvc_for_graphql_cfgstore: 
+          name: "graphql-cfgstore"
+          size: 1Gi
+        existing_pvc_for_graphql_logstore: 
+          name: "graphql-logstore"
+          size: 1Gi

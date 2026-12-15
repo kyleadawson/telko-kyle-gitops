@@ -1,0 +1,31 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+# replacements:
+# #instance01-cmis - requests_cpu
+#   - source:
+#       name: kustomize-filenet-env-map
+#       kind: ConfigMap
+#       fieldPath: data.cmis_resources_requests_cpu
+#     targets:
+#     - select:
+#         name: icp4adeploy01
+#         kind: ICP4ACluster
+#       fieldPaths: 
+#       - spec.ecm_configuration.cmis.resources.requests.cpu
+#       options:
+#         create: true 

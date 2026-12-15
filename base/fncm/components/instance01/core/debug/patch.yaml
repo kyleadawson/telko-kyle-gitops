@@ -1,0 +1,23 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+#######################################################
+## Start of configuration debug values               ##
+#######################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+  annotations:
+   "ansible.operator-sdk/verbosity": "7"
+spec:
+  var_setlog_true: false
+  var_navigator_no_log: false
+  var_fncm_no_log: false
+  no_log: false

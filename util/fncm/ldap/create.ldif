@@ -1,0 +1,30 @@
+#Create FileNet Groups
+#############################################
+dn: cn=P8Administrators,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: P8Administrators
+member: uid=ceadmin,ou=Users,DC=IBM,DC=COM
+
+
+#Create FileNet Admin User
+#############################################
+dn: uid=ceadmin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: ceadmin
+sn: ceadmin
+uid: ceadmin
+userPassword: 
+
+#Create BAN Admin User
+###########################################################################
+dn: uid=banadmin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: banadmin
+sn: banadmin
+uid: banadmin
+userPassword: 

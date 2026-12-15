@@ -1,0 +1,86 @@
+#Create ODM Groups
+##########################################################################
+dn: cn=rtsAdministrators,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: rtsAdministrators
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=rtsInstallers,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: rtsInstallers
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=rtsConfigManagers,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: rtsConfigManagers
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=rtsUsers,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: rtsUsers
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=resAdministrators,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: resAdministrators
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=resExecutors,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: resExecutors
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=resDeployers,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: resDeployers
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#############################################
+dn: cn=resMonitors,ou=Groups,DC=IBM,DC=COM
+objectclass: top
+objectclass: groupOfNames
+cn: resMonitors
+member: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+member: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+
+#Create CP4BA Admin User
+###########################################################################
+dn: uid=cp4admin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: cp4admin
+sn: cp4admin
+uid: cp4admin
+userPassword: 
+
+#Create ODM Admin User
+###########################################################################
+dn: uid=odmadmin,ou=Users,DC=IBM,DC=COM
+objectClass: top
+objectClass: person
+objectClass: inetOrgPerson
+cn: odmadmin
+sn: odmadmin
+uid: odmadmin
+userPassword: 

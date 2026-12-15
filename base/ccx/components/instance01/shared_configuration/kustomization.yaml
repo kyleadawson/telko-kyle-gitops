@@ -1,0 +1,102 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+#sc_fncm_license_model 
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_fncm_license_model
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.shared_configuration.sc_fncm_license_model
+      options:
+        create: true  
+             
+#sc_deployment_profile_size:
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_deployment_profile_size
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.shared_configuration.sc_deployment_profile_size
+      options:
+        create: true  
+
+#sc_slow_file_storage_classname:
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_slow_file_storage_classname
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_slow_file_storage_classname
+      options:
+        create: true  
+
+#sc_medium_file_storage_classname:
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_medium_file_storage_classname
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_medium_file_storage_classname
+      options:
+        create: true  
+
+#sc_fast_file_storage_classname:
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_fast_file_storage_classname
+      options:
+        create: true  
+#external_tls_certificate_secret
+  # - source:
+  #     name: kustomize-env-map
+  #     kind: ConfigMap
+  #     fieldPath: data.external_tls_certificate_secret
+  #   targets:
+  #   - select:
+  #       name: fncmdeploy01
+  #       kind: FNCMCluster
+  #     fieldPaths: 
+  #     - spec.shared_configuration.external_tls_certificate_secret
+  #     options:
+  #       create: true  
+             
+             

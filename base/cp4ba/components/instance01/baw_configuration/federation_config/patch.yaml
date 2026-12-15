@@ -1,0 +1,33 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########   IBM Business Automation Workflow configuration       ########
+  ########################################################################
+  baw_configuration:
+  - name: OVERRIDE-MustMatch-baw_configuration_NAME 
+    host_federated_portal: true
+    # process_federation_server:
+    #   hostname:
+    #   port:
+    #   context_root_prefix:
+    # federation_config:
+    #   workflow_server:
+    #     index_number_of_shards: 3
+    #     index_number_of_replicas: 1
+    #   case_manager:
+    #     - object_store_name: BAWINS1TOS 
+    #       index_number_of_shards: 3
+    #       index_number_of_replicas: 1
+    

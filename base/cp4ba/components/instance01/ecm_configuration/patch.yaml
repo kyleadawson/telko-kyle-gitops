@@ -1,0 +1,38 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  shared_configuration:
+    sc_deployment_fncm_license: non-production
+  ########################################################################
+  ########      IBM FileNet Content Manager configuration         ########
+  ########################################################################
+  ecm_configuration:
+    # fncm_secret_name: ibm-fncm-secret
+    # route_ingress_annotations:
+    # fncm_ext_tls_secret_name:
+    # fncm_auth_ca_secret_name:
+    #  node_affinity:
+    #   deploy_arch:
+    #   - amd64
+    #   - s390x
+    #   - ppc64le
+    #   custom_node_selector_match_expression: []
+    # custom_annotations: {}
+    # custom_labels: {}
+    # zen_performance:
+    #   proxy_connect_timeout: 300
+    #   proxy_send_timeout: 300
+    #   proxy_read_timeout: 300
+    # disable_basic_auth: true
+  

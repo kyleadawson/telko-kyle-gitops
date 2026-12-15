@@ -1,0 +1,99 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: fncm-dev1
+
+resources:
+#Enviornment Override Values
+ - environment.yaml
+ - environment_cmis.yaml
+ - environment_cpe.yaml
+ - environment_css.yaml
+ - environment_datasource.yaml
+ - environment_es.yaml
+ - environment_ldap.yaml
+ - environment_navigator.yaml
+ - environment_tm.yaml
+ - environment_graphql.yaml
+ - environment_iccsap.yaml
+ - environment_ier.yaml
+
+#Base Files
+ - ../../../base/fncm/components/instance01
+
+generatorOptions:
+ disableNameSuffixHash: true 
+
+components:
+  #Create Storage(Optional)
+  - storage
+  
+  #ConfigMaps (Optional)
+  - configmaps
+
+  #FileNet Components
+  ############################
+  - ../../../base/fncm/components/instance01/core
+  - ../../../base/fncm/components/instance01/core/debug
+  - ../../../base/fncm/components/instance01/shared_configuration
+  - ../../../base/fncm/components/instance01/shared_configuration/debug
+  - ../../../base/fncm/components/instance01/ldap_configuration
+  - ../../../base/fncm/components/instance01/datasource
+  - ../../../base/fncm/components/instance01/datasource/os1        
+  - ../../../base/fncm/components/instance01/ecm_configuration  
+  - ../../../base/fncm/components/instance01/ecm_configuration/cmis
+  - ../../../base/fncm/components/instance01/ecm_configuration/cpe
+  - ../../../base/fncm/components/instance01/ecm_configuration/cpe/custom_config
+  - ../../../base/fncm/components/instance01/ecm_configuration/css
+  - ../../../base/fncm/components/instance01/ecm_configuration/es
+  - ../../../base/fncm/components/instance01/ecm_configuration/graphql
+  - ../../../base/fncm/components/instance01/ecm_configuration/tm
+  - ../../../base/fncm/components/instance01/navigator_configuration
+  - ../../../base/fncm/components/instance01/iccsap_configuration
+  - ../../../base/fncm/components/instance01/ier_configuration
+
+  #Auto Scaling 
+  ############################
+  # - ../../../base/fncm/components/instance01/ecm_configuration/cmis/auto_scaling    
+  # - ../../../base/fncm/components/instance01/ecm_configuration/cpe/auto_scaling
+  # - ../../../base/fncm/components/instance01/ecm_configuration/es/auto_scaling
+  # - ../../../base/fncm/components/instance01/ecm_configuration/graphql/auto_scaling
+  # - ../../../base/fncm/components/instance01/ecm_configuration/tm/auto_scaling
+  # - ../../../base/fncm/components/instance01/navigator_configuration/auto_scaling
+  # - ../../../base/fncm/components/instance01/iccsap_configuration/auto_scaling
+  # - ../../../base/fncm/components/instance01/ier_configuration/auto_scaling
+
+
+   #Tuning
+  ############################
+  # - ../../../base/fncm/components/instance01/ecm_configuration/cmis/tunning  
+  # - ../../../base/fncm/components/instance01/ecm_configuration/cpe/tunning
+  # - ../../../base/fncm/components/instance01/ecm_configuration/css/tunning 
+  # - ../../../base/fncm/components/instance01/ecm_configuration/es/tunning
+  # - ../../../base/fncm/components/instance01/ecm_configuration/graphql/tunning
+  # - ../../../base/fncm/components/instance01/ecm_configuration/tm/tunning
+  # - ../../../base/fncm/components/instance01/navigator_configuration/tunning
+  # - ../../../base/fncm/components/instance01/iccsap_configuration/tunning
+  # - ../../../base/fncm/components/instance01/ier_configuration/tunning
+
+  #  Secrets logic
+  ############################
+  - secrets/instance01
+
+  # replacement initialize_configuration logic
+  ############################
+  - ../../../base/fncm/components/instance01/initialize_configuration
+  - ../../../base/fncm/components/instance01/initialize_configuration/os1
+  # Optional Settings
+  - ../../../base/fncm/components/instance01/initialize_configuration/cbr 
+  - ../../../base/fncm/components/instance01/initialize_configuration/css 
+  - ../../../base/fncm/components/instance01/initialize_configuration/icn

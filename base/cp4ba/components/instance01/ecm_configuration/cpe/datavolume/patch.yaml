@@ -1,0 +1,41 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ecm_configuration:
+    ####################################
+    ## Start of configuration for CPE ##
+    ####################################
+    cpe:
+      datavolume:
+        existing_pvc_for_cpe_cfgstore: 
+          name: "cpe-cfgstore"
+          size: 1Gi
+        existing_pvc_for_cpe_logstore: 
+          name: "cpe-logstore"
+          size: 1Gi
+        existing_pvc_for_cpe_filestore: 
+          name: "cpe-filestore"
+          size: 1Gi
+        existing_pvc_for_cpe_icmrulestore: 
+          name: "cpe-icmrulesstore"
+          size: 1Gi
+        existing_pvc_for_cpe_textextstore: 
+          name: "cpe-textextstore"
+          size: 3Gi
+        existing_pvc_for_cpe_bootstrapstore: 
+          name: "cpe-bootstrapstore"
+          size: 1Gi
+        existing_pvc_for_cpe_fnlogstore: 
+          name: "cpe-fnlogstore"
+          size: 1Gi

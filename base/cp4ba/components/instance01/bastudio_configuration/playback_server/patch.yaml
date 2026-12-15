@@ -1,0 +1,33 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ##############################################################################
+  ########            BAStudio playback_server configuration            ########
+  ##############################################################################
+bastudio_configuration:
+    playback_server:
+      # admin_secret_name: ""
+      # admin_user: "cp4admin"
+      # database:
+      #   dc_use_postgres: false
+      #   host: "api.itz-310000h2gb-06mzvpi5.cp.fyre.ibm.com"
+      #   name: "APPDB"
+      #   port: "50000"
+      #   alternative_host: ""
+      #   alternative_port: ""
+      #   type: "db2"
+      #   enable_ssl: false
+      #   db_cert_secret_name: "ibm-cp4ba-db-ssl-secret-for-dbserver1"
+      # session:
+      #   use_external_store: false

@@ -1,0 +1,44 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+#tds_lc_user_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.tds_lc_user_filter
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ldap_configuration.tds.lc_user_filter
+      options:
+        create: true  
+#lc_group_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.tds_lc_group_filter
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ldap_configuration.tds.lc_group_filter
+      options:
+        create: true 

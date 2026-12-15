@@ -1,0 +1,288 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-filenet-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+##############################################
+# database
+##############################################
+  dc_ssl_enabled: "false"
+#GCD Database
+  dc_gcd_datasource_database_type: "db2"
+  dc_gcd_datasource_database_port: "50000"
+  # dc_gcd_datasource_database_type: "postgresql"
+  # dc_gcd_datasource_database_port: "5432"
+  dc_gcd_datasource_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_gcd_datasource_database_name: "gcddb1"
+  dc_gcd_database_ssl_secret_name: ""
+  # dc_oracle_gcd_jdbc_url: ""
+#ICN Database
+  dc_icn_datasource_database_type: "db2"
+  dc_icn_datasource_database_port: "50000"
+  # dc_icn_datasource_database_type: "postgresql"
+  # dc_icn_datasource_database_port: "5432"
+  dc_icn_datasource_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_icn_datasource_database_name: "icndb1"
+  dc_icn_database_ssl_secret_name: ""
+  # dc_icn_oracle_jdbc_url: ""
+#Object Store 1
+  dc_os_1_datasources_database_type: "db2"
+  dc_os_1_datasources_database_port: "50000"  
+  # dc_os_1_datasources_database_type: "postgresql"
+  # dc_os_1_datasources_database_port: "5432" 
+  dc_os_1_datasources_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_os_1_datasources_database_name: "bawtos"
+  dc_os_1_datasources_os_label: "bawtos"
+  dc_os_1_database_ssl_secret_name: ""
+  dc_os_1_common_os_xa_datasource_name: "FNBAWTOSDSXA"
+  dc_os_1_common_os_datasource_name: "FNBAWTOSDS"
+  # dc_os_1_oracle_jdbc_url: ""
+  #Object Store 2
+  dc_os_2_datasources_database_type: "db2"
+  dc_os_2_datasources_database_port: "50000"
+  dc_os_2_datasources_database_type: "postgresql"
+  dc_os_2_datasources_database_port: "5432"  
+  dc_os_2_datasources_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_os_2_datasources_database_name: "bawdos"
+  dc_os_2_datasources_os_label: "bawdos"
+  dc_os_2_database_ssl_secret_name: ""
+  dc_os_2_common_os_xa_datasource_name: "FNBAWDOSDSXA"
+  dc_os_2_common_os_datasource_name: "FNBAWDOSDS"
+    # dc_os_2_oracle_jdbc_url: ""
+  #Object Store 3
+  dc_os_3_datasources_database_type: "db2"
+  dc_os_3_datasources_database_port: "50000"
+  # dc_os_3_datasources_database_type: "postgresql"
+  # dc_os_3_datasources_database_port: "5432"
+  dc_os_3_datasources_database_servername: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  dc_os_3_datasources_database_name: "bawdocs" 
+  dc_os_3_datasources_os_label: "bawdocs"
+  dc_os_3_database_ssl_secret_name: ""   
+  dc_os_3_common_os_xa_datasource_name: "FNBAWDOCSDSXA"
+  dc_os_3_common_os_datasource_name: "FNBAWDOCSDS"  
+  # dc_os_3_oracle_jdbc_url: ""
+
+##############################################
+#shared_configuration
+##############################################
+  shared_configuration_sc_deployment_fncm_license: "non-production"
+
+##############################################
+# ecm_configuration
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-filenet-content-manager-common
+  fncm_secret_name: "ibm-fncm-db2-secret"
+  # fncm_secret_name: "ibm-fncm-postgres-secret"
+  fncm_ext_tls_secret_name:  "fncm-ext-tls-secret"
+
+##############################################
+#navigator_configuration
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-navigator
+  navigator_configuration_ban_secret_name: "ibm-ban-db2-secret"
+  # navigator_configuration_ban_secret_name: "ibm-ban-postgres-secret"
+
+########################################################################
+#Tunning Section
+########################################################################
+##############################################
+#cpe
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-content-platform-engine
+  cpe_replica_count: "1"
+  cpe_resources_requests_cpu: "1"
+  cpe_resources_requests_memory: "3072Mi"
+  cpe_resources_limits_cpu: "1"
+  cpe_resources_limits_memory: "3072Mi"
+  cpe_auto_scaling_enabled: "true"
+  cpe_auto_scaling_max_replicas: "3"
+  cpe_auto_scaling_min_replicas: "2"
+  cpe_auto_scaling_target_cpu_utilization_percentage: "80"
+  cpe_custom_configmap_name: "cpe-custom-config"
+#  cpe_hostname: "cpe.mycompany.com"
+  
+##############################################
+#navigator_configuration
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-navigator
+  navigator_configuration_replica_count: "2"
+  navigator_configuration_resources_requests_cpu: "1"
+  navigator_configuration_resources_requests_memory: "3072Mi"
+  navigator_configuration_resources_limits_cpu: "4"
+  navigator_configuration_resources_limits_memory: "3072Mi"
+  navigator_configuration_auto_scaling_enabled: "false"
+  navigator_configuration_auto_scaling_max_replicas: "3"
+  navigator_configuration_auto_scaling_min_replicas: "2"
+  navigator_configuration_auto_scaling_target_cpu_utilization_percentage: "80"
+  # navigator_configuration_hostname: "navigator.mycompany.com"
+
+##############################################
+#cmis
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-content-management-interoperability-services
+  cmis_replica_count: "2"
+  cmis_resources_requests_cpu: "500m"
+  cmis_resources_requests_memory: "256Mi"
+  cmis_resources_limits_cpu: "1"
+  cmis_resources_limits_memory: "1536Mi"
+  cmis_auto_scaling_enabled: "true"
+  cmis_auto_scaling_max_replicas: "3"
+  cmis_auto_scaling_min_replicas: "2"
+  cmis_auto_scaling_target_cpu_utilization_percentage: "80"
+  # cmis_hostname: "cmis.mycompany.com"
+
+##############################################
+#css
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-content-search-services
+  css_replica_count: "2"
+  css_resources_requests_cpu: "500m"
+  css_resources_requests_memory: "512Mi"
+  css_resources_limits_cpu: "1"
+  css_resources_limits_memory: "4096Mi"
+  css_auto_scaling_enabled: "true"
+  css_auto_scaling_max_replicas: "3"
+  css_auto_scaling_min_replicas: "2"
+  css_auto_scaling_target_cpu_utilization_percentage: "80"
+
+##############################################
+#es
+##############################################
+  es_replica_count: "2"
+  es_resources_requests_cpu: "1"
+  es_resources_requests_memory: "3072Mi"
+  es_resources_limits_cpu: "1"
+  es_resources_limits_memory: "3072Mi"
+  es_auto_scaling_enabled: "true"
+  es_auto_scaling_max_replicas: "3"
+  es_auto_scaling_min_replicas: "2"
+  es_auto_scaling_target_cpu_utilization_percentage: "80"
+
+##############################################
+#graphql
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-content-services-graphql
+  graphql_replica_count: "2"
+  graphql_resources_requests_cpu: "500m"
+  graphql_resources_requests_memory: "512Mi"
+  graphql_resources_limits_cpu: "1"
+  graphql_resources_limits_memory: "1536Mi"
+  graphql_auto_scaling_enabled: "true"
+  graphql_auto_scaling_max_replicas: "3"
+  graphql_auto_scaling_min_replicas: "2"
+  graphql_auto_scaling_target_cpu_utilization_percentage: "80"
+##############################################
+#tm
+##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-task-manager
+  tm_replica_count: "2"
+  tm_resources_requests_cpu: "500m"
+  tm_resources_requests_memory: "512Mi"
+  tm_resources_limits_cpu: "1"
+  tm_resources_limits_memory: "1536Mi"
+  tm_auto_scaling_enabled: "true"
+  tm_auto_scaling_max_replicas: "3"
+  tm_auto_scaling_min_replicas: "2"
+  tm_auto_scaling_target_cpu_utilization_percentage: "80"
+
+##############################################
+#initialize_configuration
+##############################################
+  sc_content_initialization_cpe: "true"
+  sc_content_initialization_css: "true"
+  sc_content_initialization_ban: "true"
+  ic_domain_creation_domain_name: "P8DOMAIN"
+  ic_domain_creation_encryption_key: "128"
+  ic_ldap_admin_user_name: "CEAdmin"
+  ic_ldap_admins_groups_name: "P8Administrators"
+
+
+  #Object Store #1 - Tos
+  os1_oc_cpe_obj_store_display_name: "bawtos"
+  os1_oc_cpe_obj_store_symb_name: "bawtos"
+  os1_oc_cpe_obj_store_schema_name: "bawtos"
+  os1_oc_cpe_obj_store_conn_name: "BAWTOS_connection"
+  os1_oc_cpe_obj_store_conn_site_name: "InitialSite"
+  os1_oc_cpe_obj_store_conn_dc_os_datasource_name: "FNBAWTOSDS"
+  os1_oc_cpe_obj_store_conn_dc_os_xa_datasource_name: "FNBAWTOSDSXA"
+  os1_oc_cpe_obj_store_admin_user_groups: "P8Administrators"
+  os1_oc_cpe_obj_store_enable_workflow: "true"
+  os1_oc_cpe_obj_store_workflow_region_number: "1"
+  os1_oc_cpe_obj_store_workflow_data_tbl_space: "VWDATA_TS"
+  os1_oc_cpe_obj_store_workflow_locale: "en"
+  os1_oc_cpe_obj_store_workflow_pe_conn_point_name: "pe_conn_bawtos"
+  os1_oc_cpe_obj_store_enable_content_event_emitter: "false"
+  os1_oc_cpe_obj_store_workflow_region_name: bawtos_region_name
+  os1_oc_cpe_obj_store_workflow_admin_group: cp4admins
+  os1_oc_cpe_obj_store_workflow_config_group: cp4users
+  
+  #ICN Repo
+  initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_id: "repo1"
+  initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_os_sym_name: "bawtos"
+  initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_os_dis_name: "bawtos"
+  initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_workflow_enable: false
+  initialize_configuration_ic_icn_init_info_icn_repos_0_add_repo_work_conn_pnt: "pe_conn_bawtos:1"
+  
+  #ICN Desktop
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_id: "bawtos"
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_name: "bawtos_desktop"
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_description: "This is bawtos desktop"
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_is_default: true
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_repo_id: "repo1"
+  initialize_configuration_ic_icn_init_info_icn_desktop_0_add_desktop_repo_workflow_enable: false
+
+  #CBR
+  initialize_configuration_ic_enable_cbr_0_object_store_name: "bawtos"
+
+  #CSS
+  initialize_configuration_ic_css_index_area_0_index_area_name: "bawtos_index_area"
+  initialize_configuration_ic_css_index_area_0_object_store_name: "bawtos"
+
+  #Object Store #2 - Dos
+  os2_oc_cpe_obj_store_display_name: "bawdos"
+  os2_oc_cpe_obj_store_symb_name: "bawdos"
+  os2_oc_cpe_obj_store_schema_name: "bawdos"
+  os2_oc_cpe_obj_store_conn_name: "BAWDOS_connection"
+  os2_oc_cpe_obj_store_conn_site_name: "InitialSite"
+  os2_oc_cpe_obj_store_conn_dc_os_datasource_name: "FNBAWDOSDS"
+  os2_oc_cpe_obj_store_conn_dc_os_xa_datasource_name: "FNBAWDOSDSXA"
+  os2_oc_cpe_obj_store_admin_user_groups: "P8Administrators"
+  os2_oc_cpe_obj_store_enable_workflow: "false"
+  os2_oc_cpe_obj_store_workflow_region_number: "1"
+  os2_oc_cpe_obj_store_workflow_data_tbl_space: "VWDATA_TS"
+  os2_oc_cpe_obj_store_workflow_locale: "en"
+  os2_oc_cpe_obj_store_workflow_pe_conn_point_name: "pe_conn_bawdos"
+  os2_oc_cpe_obj_store_enable_content_event_emitter: "false"
+  os2_oc_cpe_obj_store_workflow_region_name: bawdos_region_name
+  os2_oc_cpe_obj_store_workflow_admin_group: cp4admins
+  os2_oc_cpe_obj_store_workflow_config_group: cp4users
+
+  #Object Store #3 - Docs
+  os3_oc_cpe_obj_store_display_name: "bawdocs"
+  os3_oc_cpe_obj_store_symb_name: "bawdocs"
+  os3_oc_cpe_obj_store_schema_name: "bawdocs"
+  os3_oc_cpe_obj_store_conn_name: "BAWDOCS_connection"
+  os3_oc_cpe_obj_store_conn_site_name: "InitialSite"
+  os3_oc_cpe_obj_store_conn_dc_os_datasource_name: "FNBAWDOCSDS"
+  os3_oc_cpe_obj_store_conn_dc_os_xa_datasource_name: "FNBAWDOCSDSXA"
+  os3_oc_cpe_obj_store_admin_user_groups: "P8Administrators"
+  os3_oc_cpe_obj_store_enable_workflow: "false"
+  os3_oc_cpe_obj_store_workflow_region_number: "1"
+  os3_oc_cpe_obj_store_workflow_data_tbl_space: "VWDATA_TS"
+  os3_oc_cpe_obj_store_workflow_locale: "en"
+  os3_oc_cpe_obj_store_workflow_pe_conn_point_name: "pe_conn_bawdocs"
+  os3_oc_cpe_obj_store_enable_content_event_emitter: "false"
+  os3_oc_cpe_obj_store_workflow_region_name: bawdocs_region_name
+  os3_oc_cpe_obj_store_workflow_admin_group: cp4admins
+  os3_oc_cpe_obj_store_workflow_config_group: cp4users

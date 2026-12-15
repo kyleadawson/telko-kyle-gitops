@@ -1,0 +1,29 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ###########################################
+  ## Start of configuration for Datasource ##
+  ###########################################
+  datasource_configuration:
+    #######################################################
+    ## Start of configuration for Datasources ICN        ##
+    #######################################################
+    dc_icn_datasource:
+      dc_database_type: "OVERRIDE"
+      dc_common_icn_datasource_name: "ECMClientDS"
+      database_servername: OVERRIDE
+      database_port: "OVERRIDE"
+      database_name: "ICNDB"
+      database_ssl_secret_name: db-ssl-secret
+      # dc_oracle_icn_jdbc_url: "OVERRIDE"

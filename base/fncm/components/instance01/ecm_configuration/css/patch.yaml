@@ -1,0 +1,45 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  shared_configuration:
+    sc_content_initialization:
+      css: false
+  content_optional_components:
+    css: true
+  ecm_configuration:
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-search-services-parameters    
+    css:
+      # replica_count: 1
+      # # image:
+      # #   repository: cp.icr.io/cp/cp4a/fncm/css
+      # css_production_setting:
+      # monitor_enabled: false
+      # logging_enabled: false
+      # collectd_enable_plugin_write_graphite: false
+      # datavolume:
+      #   existing_pvc_for_css_cfgstore: 
+      #     name: "css-cfgstore"
+      #     size: 1Gi
+      #   existing_pvc_for_css_logstore: 
+      #     name: "css-logstore"
+      #     size: 1Gi
+      #   existing_pvc_for_css_tmpstore: 
+      #     name: "css-tempstore"
+      #     size: 1Gi
+      #   existing_pvc_for_index: 
+      #     name: "css-indexstore"
+      #     size: 1Gi
+      #   existing_pvc_for_css_customstore: 
+      #     name: "css-customstore"
+      #     size: 1Gi

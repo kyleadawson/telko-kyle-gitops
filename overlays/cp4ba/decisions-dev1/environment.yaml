@@ -1,0 +1,42 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ##########################################
+  # ibm_cp4ba_cr_instance01.yaml overrides
+  ##########################################
+  ##############################################
+  # Core
+  ##############################################
+  appVersion: "26.0.0" 
+  ##############################################  
+  # shared_configuration
+  ##############################################
+  sc_deployment_type: "Production"
+  sc_deployment_license: "production"
+  sc_image_repository: cp.icr.io
+  # sc_deployment_hostname_suffix: ".decisions.cp4ba.tel-aws01-ocp.com"
+  
+  #################################################
+   #Decisions
+  #################################################
+  sc_deployment_patterns: "decisions" 
+  sc_optional_components: "bai,decisionCenter,decisionRunner,decisionServerRuntime"
+  sc_deployment_profile_size: "small"
+  external_tls_certificate_secret: "fncm-dev-cert"
+  sc_slow_file_storage_classname: "rook-cephfs"
+  sc_medium_file_storage_classname: "rook-cephfs"
+  sc_fast_file_storage_classname: "rook-cephfs"
+  sc_block_storage_classname: "rook-ceph-block"

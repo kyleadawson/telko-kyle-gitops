@@ -1,0 +1,72 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########      IBM FileNet Content Manager configuration         ########
+  ########################################################################
+  ecm_configuration:
+    #####################################
+    ## Start of configuration for CMIS ##
+    #####################################
+    cmis:
+      # arch:
+      #   amd64: "3 - Most preferred"
+      # replica_count: 2
+      # image:
+      #   repository: cp.icr.io/cp/cp4a/fncm/cmis
+      #   tag: "24.0.1"
+      #   pull_policy: IfNotPresent
+      # log:
+      #   format: json
+      # cmis_production_setting:
+      #   cpe_url:
+      #   time_zone: Etc/UTC
+      #   jvm_initial_heap_percentage: 40
+      #   jvm_max_heap_percentage: 66
+      #   jvm_customize_options:
+      #   ws_security_enabled: false
+      #   checkout_copycontent: true
+      #   default_maxitems: 25
+      #   cvl_cache: true
+      #   secure_metadata_cache: false
+      #   filter_hidden_properties: true
+      #   querytime_limit: 180
+      #   resumable_queries_forrest: true
+      #   escape_unsafe_string_characters: false
+      #   max_soap_size: 180
+      #   print_pull_stacktrace: false
+      #   folder_first_search: false
+      #   ignore_root_documents: false
+      #   supporting_type_mutability: false
+      #   license: accept
+      # monitor_enabled: false
+      # logging_enabled: false
+      # collectd_enable_plugin_write_graphite: false
+      # probe:
+      #   startup:
+      #     initial_delay_seconds: 90
+      #     period_seconds: 10
+      #     timeout_seconds: 10
+      #     failure_threshold: 6
+      #   readiness:
+      #     period_seconds: 10
+      #     timeout_seconds: 10
+      #     failure_threshold: 6
+      #   liveness:
+      #     period_seconds: 10
+      #     timeout_seconds: 5
+      #     failure_threshold: 6
+      # image_pull_secrets:
+      #   name: "ibm-entitlement-key"
+    

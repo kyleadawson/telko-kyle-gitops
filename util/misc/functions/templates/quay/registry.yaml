@@ -1,0 +1,39 @@
+apiVersion: quay.redhat.com/v1
+kind: QuayRegistry
+metadata:
+  name: @QUAY_REGISTRY@
+  namespace: @QUAY_NAMESPACE@
+spec:
+  components:
+    - kind: clair
+      managed: true
+    - kind: postgres
+      managed: true
+    - kind: objectstorage
+      managed: false
+    - kind: redis
+      managed: true
+    - kind: horizontalpodautoscaler
+      managed: false
+    - kind: route
+      managed: true
+    - kind: mirror
+      managed: false
+    - kind: monitoring
+      managed: true
+    - kind: tls
+      managed: true
+    - kind: quay
+      managed: true
+      overrides:
+        replicas: 1
+        resources:
+          limits:
+            cpu: '12'
+            memory: 16Gi
+          requests:
+            cpu: '4'
+            memory: 8Gi
+    - kind: clairpostgres
+      managed: true
+  configBundleSecret: @QUAY_CONFIG_BUNDLE_SECRET@

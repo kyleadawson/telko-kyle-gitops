@@ -1,0 +1,23 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+resources:
+ - namespace.yaml
+ - cluster_role_binding.yaml
+ - cluster_role.yaml
+ - catalogsource.yaml
+ - subscription.yaml
+ - operator_group.yaml
+ - operator.yaml
+ - role_binding.yaml
+ - role.yaml
+ - service_account.yaml
+ 
+generatorOptions:
+ disableNameSuffixHash: true

@@ -1,0 +1,44 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: InsightsEngine
+
+replacements:
+#group_unique_id_attribute
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.scim_configuration_iam_group_unique_id_attribute
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      -  spec.ldap_configuration.scim_configuration_iam.group_unique_id_attribute
+      options:
+        create: true  
+#user_unique_id_attribute
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.scim_configuration_iam_user_unique_id_attribute
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      -  spec.ldap_configuration.scim_configuration_iam.user_unique_id_attribute
+      options:
+        create: true  

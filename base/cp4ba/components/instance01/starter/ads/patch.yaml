@@ -1,0 +1,28 @@
+###############################################################################
+#
+# Licensed Materials - Property of IBM
+#
+# (C) Copyright IBM Corp. 2021, 2023. All Rights Reserved.
+#
+# US Government Users Restricted Rights - Use, duplication or
+# disclosure restricted by GSA ADP Schedule Contract with IBM Corp.
+#
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  shared_configuration:
+    sc_deployment_patterns: foundation,decisions_ads
+    sc_optional_components: ads_designer,ads_runtime,bai
+  ########################################################################
+  ########   IBM Business Automation Decision Services            ########
+  ########################################################################
+  # ads_configuration:
+  #   decision_designer:
+  #     enabled: true
+  #   decision_runtime:
+  #     enabled: true
+
+

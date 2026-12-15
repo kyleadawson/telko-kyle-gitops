@@ -1,0 +1,90 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+    
+replacements:
+#############################################
+#es 
+#############################################
+#es - replica_count
+  - source:
+      name: kustomize-es-env-map
+      kind: ConfigMap
+      fieldPath: data.replica_count
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.es.replica_count
+      options:
+        create: true
+
+ #es-resource - limits.memory
+  - source:
+      name: kustomize-es-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_limits_memory
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.es.resources.limits.memory
+      options:
+        create: true  
+              
+#es-resource - requests.memory
+  - source:
+      name: kustomize-es-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_requests_memory
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.es.resources.requests.memory
+      options:
+        create: true  
+             
+#es-resource - limits.cpu
+  - source:
+      name: kustomize-es-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_limits_cpu
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.es.resources.limits.cpu
+      options:
+        create: true  
+             
+#es-resource - limits.memory
+  - source:
+      name: kustomize-es-env-map
+      kind: ConfigMap
+      fieldPath: data.resources_limits_memory
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.ecm_configuration.es.resources.limits.memory
+      options:
+        create: true  

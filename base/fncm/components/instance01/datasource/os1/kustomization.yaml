@@ -1,0 +1,112 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+##########################################
+# ibm_fncm_cr_instance01.yaml overrides
+##########################################
+#dc_database_type - dc_os_datasources - 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_database_type
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_os_datasources.0.dc_database_type
+      options:
+        create: true  
+#database_servername - dc_os_datasources - 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_database_servername
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_os_datasources.0.database_servername
+      options:
+        create: true        
+#database_port - dc_os_datasources- 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_database_port
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths:
+      - spec.datasource_configuration.dc_os_datasources.0.database_port
+      options:
+        create: true  
+#database_name - dc_os_datasources - 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_database_name
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths:
+      - spec.datasource_configuration.dc_os_datasources.0.database_name
+      options:
+        create: true  
+#dc_os_label - dc_os_datasources - 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_os_label
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths:
+      - spec.datasource_configuration.dc_os_datasources.0.dc_os_label
+      options:
+        create: true  
+#datasource_name  - dc_common_os_- 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_datasource_name
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.datasource_configuration.dc_os_datasources.0.dc_common_os_datasource_name
+      options:
+        create: true     
+#xa_datasource_name - dc_common_os - 1
+  - source:
+      name: kustomize-datasource-env-map
+      kind: ConfigMap
+      fieldPath: data.dc_os_1_datasources_xa_datasource_name
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths:
+      - spec.datasource_configuration.dc_os_datasources.0.dc_common_os_xa_datasource_name
+      options:
+        create: true  

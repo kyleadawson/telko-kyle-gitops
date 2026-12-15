@@ -1,0 +1,30 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-bas-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  # bastudio_configuration
+  ##############################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-business-automation-studio
+  admin_secret_name: "bas-admin-db2-secret"
+  # admin_secret_name: "bas-admin-postgres-secret"
+  admin_user: "basadmin"
+  database_port: "50000"
+  database_type: "db2"
+  # database_port: "5432"
+  # database_type: "postgresql"
+  database_host: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  database_name: "basdb"
+
+ 

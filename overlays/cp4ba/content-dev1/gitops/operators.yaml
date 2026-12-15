@@ -1,0 +1,53 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cp4ba-content-dev1-operator
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: cp4ba-content-dev1
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: overlays/cp4ba/content-dev1/operators
+    repoURL: 'https://github.com/kyleadawson/telko-demo.git'
+    targetRevision: HEAD
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ibm-cert-manager
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: ibm-cert-manager
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: base/operator/cp4ba/v24.0.0-IF005/ibm-cert-manager
+    repoURL: 'https://github.com/kyleadawson/telko-demo.git'
+    targetRevision: HEAD
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ibm-licensing
+  namespace: openshift-gitops
+spec:
+  destination:
+    namespace: ibm-licensing
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: base/operator/cp4ba/v24.0.0-IF005/ibm-licensing
+    repoURL: 'https://github.com/kyleadawson/telko-demo.git'
+    targetRevision: HEAD
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

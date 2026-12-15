@@ -1,0 +1,27 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2026. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+##############################################
+#instance01-cmis - hostname
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.cmis_hostname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ecm_configuration.cmis.hostname
+      options:
+        create: true  

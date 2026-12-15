@@ -1,0 +1,21 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+ ########################################################################
+ ########             IBM Content Collector for SAP              ########
+ ########################################################################
+  iccsap_configuration:
+    datavolume:
+      existing_pvc_for_iccsap_instance: "iccsap-instance"
+      existing_pvc_for_iccsap_logs: "iccsap-logstore"

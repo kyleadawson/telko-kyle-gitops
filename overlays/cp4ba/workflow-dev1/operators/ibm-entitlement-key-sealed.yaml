@@ -1,0 +1,16 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: ibm-entitlement-key
+  namespace: cp4ba-workflow-dev1
+spec:
+  encryptedData:
+    .dockerconfigjson: AgB3X99yNz62FikhDFATsKf5W+HydhMvEtjPrt1kh5ZsOfytMrruBXMlYVVJikjuEkyFV0xg+OXK9ddRd/tylMkB5ukL4OAZLa1kcuqvkEBymNXwRpFVqge5ZIXl99BKT1ywj2EIPs//OVgKuQ7T98sjivKxJP86H3wZMeS8WZuFJNpEly2joGVLJ6uBoNRdjk40DM6AVspIuDZFWjWZMzqKD7OheXYGaMEPYAozEP0V1JO3bX3Ypqpz8UKXhaJ00/3Hhyf9btEvB3fbmAjRKQh6h06jbyOt9OLuNRMZd94MAt/bi2BycAh2Rg1e7A0hBcFrkpzSWN6cAv62zGy/cE1wfg6e/+tO/zvgBKfGwebJdGIHhL6rxpOEdGc/Jo6ocr2QAaWdqaSL39X1QDoWFlQzQ11pYfwMJCQYUQShwyfceJg5D9kKOsfIKL0GCp7sq4vW3yFoIh+FkgyB+Kzmn16fKpFlLoUO0ENEZgEzu71XitNLS7wpnLBn2n13ASR4zOquYqq3bznzniPH7wXv0yZxfnGUuyEIOXA3WRxN4BjlW9ZunIfN+dC9L+7d66RbDLBAyaZm3dT+3ZoUrvvOA1e1yxP40Dcre6NywvU+vR2RTXldogg4w+Dz7Z3RgKfEPBFVVRvaNVXLn+xqu1cuTVnPjxNSyy+9NO0c3luAnyrDeoNUgKtWadVZynwWBwqasGNmQQ9L5zOHbProqeV9kv2wIoL+Lconn46O4clwXt65ioobRsxJ2VGGlfMIzBAhj8zkJP4wz0K2vGGmFTqNhRLdem2gbrvuPV2/wzAE/ySStO65XztW7ntInJu5Eio/V8Im7sRVbXntKykXxvbn1qTPKjvgZexz7WX1O0SWTbb7a45G7pV2XXxAhCW5LUCWKneIs9Dl78S1zmlGij+BXs15p4SpPPNEGNZeMaOMEAYCb1sYwL5B0a2fDbxuEOIWVVBUN4rgI2yohRb84T4FCRV/yNeRG2d1t+srkNyStEv7ZQfC9X/UEroKCBD4wabt7md9GKLjR1T76Si58vfAN9NXLTCCFIJVw83kqPgKwHZtx1lfqiHjxOG/rtFW/FDLmdUt818bygJglwZSj4t0/hIydcZtePgtQW/vpHfQRQSAnQy14Q==
+  template:
+    immutable: true
+    metadata:
+      creationTimestamp: null
+      name: ibm-entitlement-key
+      namespace: cp4ba-workflow-dev1
+    type: kubernetes.io/dockerconfigjson

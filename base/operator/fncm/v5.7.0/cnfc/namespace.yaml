@@ -1,0 +1,15 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: "fncm-ns"
+  labels:
+    name: "fncm-ns"

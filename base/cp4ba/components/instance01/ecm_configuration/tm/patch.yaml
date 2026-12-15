@@ -1,0 +1,51 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ecm_configuration:
+    #############################################
+    ## Start of configuration for Task Manager ##
+    #############################################
+    tm:
+    #   arch:
+    #     amd64: "3 - Most preferred"
+    #   replica_count: 2
+    #   image:
+    #     repository: cp.icr.io/cp/cp4a/fncm/taskmgr
+    #     tag: "24.0.1"
+    #     pull_policy: IfNotPresent
+    #   tm_production_setting:
+    #     time_zone: Etc/UTC
+    #     jvm_initial_heap_percentage: 40
+    #     jvm_max_heap_percentage: 66
+    #     jvm_customize_options: "-Dcom.ibm.ecm.task.StartUpListener.defaultLogLevel=FINE"
+    #     license: accept
+    #   monitor_enabled: false
+    #   logging_enabled: false
+    # collectd_enable_plugin_write_graphite: false
+    # probe:
+    #   startup:
+    #     initial_delay_seconds: 120
+    #     period_seconds: 10
+    #     timeout_seconds: 10
+    #     failure_threshold: 6
+    #   readiness:
+    #     period_seconds: 10
+    #     timeout_seconds: 10
+    #     failure_threshold: 6
+    #   liveness:
+    #     period_seconds: 10
+    #     timeout_seconds: 5
+    #     failure_threshold: 6
+    # image_pull_secrets:
+    #   name: "ibm-entitlement-key"

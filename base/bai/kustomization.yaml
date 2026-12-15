@@ -1,0 +1,14 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+resources:
+ - ibm_bai_cr_instance01.yaml
+
+generatorOptions:
+ disableNameSuffixHash: true 

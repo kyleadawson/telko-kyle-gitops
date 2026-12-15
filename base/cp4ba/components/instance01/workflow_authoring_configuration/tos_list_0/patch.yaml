@@ -1,0 +1,26 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########   IBM Business Automation Workflow Authoring configuration ####
+  ########################################################################
+  workflow_authoring_configuration:
+    case:
+      tos_list:
+      # - object_store_name: "BAWTOS"
+      #   connection_point_name: "pe_conn_bawtos"
+      #   desktop_id: "baw"
+      #   is_default: true
+      #   If this is default TOS, the environment name MUST BE dev_env_connection_definition
+      #   target_environment_name: "dev_env_connection_definition"

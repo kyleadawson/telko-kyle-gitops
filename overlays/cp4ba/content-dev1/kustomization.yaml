@@ -1,0 +1,125 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cp4ba-content-dev1
+
+resources:
+#Environment Override Values
+ - environment.yaml
+ - environment_ldap.yaml
+ - environment_filenet.yaml
+ - environment_iccsap.yaml
+ - environment_ier.yaml
+ - environment_bai.yaml
+
+
+#Base Files
+ - ../../../base/cp4ba
+
+generatorOptions:
+ disableNameSuffixHash: true 
+      
+components:
+#Create Storage(Optional)
+  - storage
+
+#ConfigMaps (Optional)
+  - configmaps
+
+#Required
+  - ../../../base/cp4ba/components/instance01/core
+  # - ../../../base/cp4ba/components/instance01/core/debug
+  - ../../../base/cp4ba/components/instance01/shared_configuration
+  # - ../../../base/cp4ba/components/instance01/shared_configuration/debug
+  # - ../../../base/cp4ba/components/instance01/shared_configuration/routes
+  - ../../../base/cp4ba/components/instance01/ldap_configuration
+  - ../../../base/cp4ba/components/instance01/ldap_configuration/tds
+  
+#FileNet
+  - ../../../base/cp4ba/components/instance01/datasource_configuration/filenet
+  - ../../../base/cp4ba/components/instance01/datasource_configuration/filenet/os1
+  - ../../../base/cp4ba/components/instance01/datasource_configuration/filenet/icn 
+  # - ../../../base/cp4ba/components/instance01/datasource_configuration/filenet/cpe1     
+  - ../../../base/cp4ba/components/instance01/ecm_configuration
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/fncm_ext_tls_secret_name
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/cmis
+    # - ../../../base/cp4ba/components/instance01/ecm_configuration/cmis/hostname
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe/custom_config
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe/hostname 
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/css
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/es
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/graphql
+  - ../../../base/cp4ba/components/instance01/ecm_configuration/tm
+  - ../../../base/cp4ba/components/instance01/navigator_configuration
+    # - ../../../base/cp4ba/components/instance01/navigator_configuration/hostname
+  - ../../../base/cp4ba/components/instance01/iccsap_configuration
+  - ../../../base/cp4ba/components/instance01/ier_configuration
+
+
+  #FileNet - initialize    
+  - ../../../base/cp4ba/components/instance01/initialize_configuration
+  - ../../../base/cp4ba/components/instance01/initialize_configuration/os1
+  
+  #Optional
+  # - ../../../base/cp4ba/components/instance01/initialize_configuration/cbr 
+  # - ../../../base/cp4ba/components/instance01/initialize_configuration/css 
+  # - ../../../base/cp4ba/components/instance01/initialize_configuration/icn
+
+
+  #FileNet - Tunning
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cmis/tunning
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe/tunning 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/css/tunning 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/es/tunning
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/graphql/tunning  
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/tm/tunning 
+  # - ../../../base/cp4ba/components/instance01/navigator_configuration/tunning
+  # - ../../../base/cp4ba/components/instance01/iccsap_configuration/tunning
+  # - ../../../base/cp4ba/components/instance01/ier_configuration/tunning    
+  
+    #FileNet - Autoscaling 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cmis/auto_scaling
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe/auto_scaling 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/css/auto_scaling 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/es/auto_scaling
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/graphql/auto_scaling  
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/tm/auto_scaling 
+  # - ../../../base/cp4ba/components/instance01/navigator_configuration/auto_scaling  
+  # - ../../../base/cp4ba/components/instance01/iccsap_configuration/auto_scaling
+  # - ../../../base/cp4ba/components/instance01/ier_configuration/auto_scaling  
+  
+  #FileNet - Datavolume
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cmis/datavolume
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/cpe/datavolume
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/css/datavolume 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/es/datavolume
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/graphql/datavolume 
+  # - ../../../base/cp4ba/components/instance01/ecm_configuration/tm/datavolume 
+  # - ../../../base/cp4ba/components/instance01/navigator_configuration/datavolume 
+  # - ../../../base/cp4ba/components/instance01/iccsap_configuration/datavolume
+  # - ../../../base/cp4ba/components/instance01/ier_configuration/datavolume 
+  
+#BAI  - IBM Business Automation Insights
+######################################################################
+### Requires sc_optional_components to include bai
+  - ../../../base/cp4ba/components/instance01/bai_configuration
+  - ../../../base/cp4ba/components/instance01/bai_configuration/content
+  # - ../../../base/cp4ba/components/instance01/bai_configuration/content/tunning
+  - ../../../base/cp4ba/components/instance01/bai_configuration/icm
+  # - ../../../base/cp4ba/components/instance01/bai_configuration/icm/tunning
+  - ../../../base/cp4ba/components/instance01/bai_configuration/navigator
+  # - ../../../base/cp4ba/components/instance01/bai_configuration/navigator/tunning
+
+
+# # secretGenerator logic
+  - secrets/instance01

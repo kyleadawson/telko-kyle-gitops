@@ -1,0 +1,143 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+# CatalogSource - ibm-cp4a-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cp4a-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-opencontent-flink
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-opencontent-flink
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-cs-opensearch-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cs-opensearch-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-cs-install-catalog-v4-6-5
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cs-install-catalog-v4-6-5
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - bts-operator-v3-34-0
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: bts-operator-v3-34-0
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-iam-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-iam-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+      
+# CatalogSource - ibm-zen-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-zen-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+  
+# CatalogSource - ibm-events-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-events-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - cloud-native-postgresql-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: cloud-native-postgresql-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-fncm-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  

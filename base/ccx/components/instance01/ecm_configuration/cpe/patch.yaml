@@ -1,0 +1,41 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  shared_configuration:
+    sc_content_initialization:
+      cpe: false
+  content_optional_components:
+    cpe: true
+  ecm_configuration:
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-platform-engine-parameters  
+    cpe:
+      # replica_count: 1
+    #   image:
+    #     repository: cp.icr.io/cp/cp4a/fncm/cpe
+    #   cpe_production_setting:
+    #     jvm_customize_options: 
+    #   monitor_enabled: true
+    #   logging_enabled: false
+    #   datavolume:
+    #     existing_pvc_for_cpe_cfgstore:
+    #       name: "cpe-cfgstore"
+    #       size: 1Gi
+    #     existing_pvc_for_cpe_filestore:
+    #       name: "cpe-filestore"
+    #       size: 1Gi
+    #   resources:
+    #     limits:
+    #       cpu: ""
+    #     requests:
+    #       cpu: ""      

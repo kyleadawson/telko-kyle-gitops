@@ -1,0 +1,19 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: InsightsEngine
+metadata:
+  name: baideployment01
+spec:
+  ldap_configuration_4:
+    scim_configuration_iam:
+      # group_unique_id_attribute: "dn"
+      # user_unique_id_attribute: "dn"
+   

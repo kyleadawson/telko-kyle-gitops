@@ -1,0 +1,9 @@
+# YAML template for ibm-cp4ba-common-config
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ibm-cp4ba-common-config
+data:
+  operators_namespace: REPLACE_NAMESPACE
+  services_namespace: REPLACE_NAMESPACE

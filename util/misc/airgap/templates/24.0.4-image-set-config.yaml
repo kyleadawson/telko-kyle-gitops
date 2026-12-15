@@ -1,0 +1,90 @@
+kind: ImageSetConfiguration
+apiVersion: mirror.openshift.io/v1alpha2
+mirror:
+  operators:
+  - catalog: oci:///opt/ibm/cp4ba-case/24.0.4/.ibm-pak/data/publish/latest/catalog-oci/manifest-list
+    packages:
+    - name: ibm-ads-operator
+      channels:
+      - name: v24.0
+    - name: ibm-automation-rpa
+      channels:
+      - name: v3.0
+      - name: v3.1
+    - name: ibm-bts-operator
+      channels:
+      - name: v3.35
+    - name: ibm-cert-manager-operator
+      channels:
+      - name: v4.2
+    - name: ibm-common-service-operator
+      channels:
+      - name: v4.15
+    - name: ibm-commonui-operator-app
+      channels:
+      - name: v4.11
+    - name: ibm-content-operator
+      channels:
+      - name: v24.0
+    - name: ibm-cp4a-operator
+      channels:
+      - name: v24.0
+    - name: ibm-cp4a-wfps-operator
+      channels:
+      - name: v24.0
+    - name: ibm-elasticsearch-operator
+      channels:
+      - name: v1.1
+    - name: ibm-events-operator
+      channels:
+      - name: v5.2
+    - name: ibm-iam-operator
+      channels:
+      - name: v4.14
+    - name: ibm-insights-engine-operator
+      channels:
+      - name: v24.0
+    - name: ibm-licensing-operator-app
+      channels:
+      - name: v4.2
+    - name: ibm-namespace-scope-operator
+      channels:
+      - name: v4.3
+    - name: ibm-odlm
+      channels:
+      - name: v4.5
+    - name: ibm-odm-operator
+      channels:
+      - name: v24.0
+    - name: ibm-opencontent-flink
+      channels:
+      - name: v2.0
+    - name: ibm-pfs-operator
+      channels:
+      - name: v24.0
+    - name: ibm-workflow-operator
+      channels:
+      - name: v24.0
+    - name: icp4a-foundation-operator
+      channels:
+      - name: v24.0
+    full: true
+    targetTag: 1d3929
+    targetCatalog: ibm-catalog
+  additionalImages:
+  - name: cp.icr.io/cp/cpd/edb-postgres-license-provider@sha256:2f921d1c39f72f183ca285151acf5d0dc6bd9e71a24acd1db17e6b05baf4935c
+  - name: icr.io/cpopen/cpfs/ibm-events-kafka-3.6.1@sha256:545b41cc6c044d6807bfeb7453a045e074a5670cfff9f5c311f4918946901fcb
+  - name: icr.io/cpopen/cpfs/ibm-events-kafka-3.8.0@sha256:2754384c6936b36ffd64f89df751cbe47993f73dd700a184af35f412b3408d72
+  - name: icr.io/cpopen/cpfs/ibm-im-db-migrator@sha256:b7ef9e17fc6a92c236656bc928a742dba248fcb8ca43c6039cc5d5f67565ef8f
+  - name: icr.io/cpopen/edb/postgresql@sha256:0ec7d9cc2211ce38d9881bda9b0a1370f0420d54ff18f90495530c7cf02c0301
+  - name: icr.io/cpopen/edb/postgresql@sha256:44167b92101095992f3c1e1d7727db7e9e624fc5ed81c13a2d5efb1f1901c70d
+  - name: icr.io/cpopen/edb/postgresql@sha256:6985297657d7b7b916427f7a0da9684cf7b269cb9015dfdacbaa7f68659e7ae4
+  - name: icr.io/cpopen/edb/postgresql@sha256:841db53fc45ebcb3c0dbbb0f68c2fdfe80cda1c7a5871ac1956fc80e18198e27
+  - name: icr.io/cpopen/edb/postgresql@sha256:bce78b457ffeb4080aaac01dee712aa0e852ab9a3b4b42414634310b85019d8e
+  - name: icr.io/cpopen/ibm-events-operator@sha256:0fb78efb9e92dd0c2e52ca2488e6f1e7431e197f87e6994e15f7d621b90319f2
+  - name: icr.io/cpopen/ibm-events-operator@sha256:46893c166cabdd8b3422a190e220ee2e34861e797aa068100ccf53da349e3fe7
+  - name: icr.io/cpopen/ibm-rpa-operator@sha256:80a840019fec24ac81e5151d0d8d7634f99684bd66b7ddb4243a7d2d5084d16e
+  - name: icr.io/cpopen/ibm-rpa-operator@sha256:9a3e839b25f8afd0f281179b82dfc18fbcd77f6ccb4377609f3a48355b81a060
+storageConfig:
+  local:
+    path: /opt/ibm/cp4ba-case/24.0.4/.ibm-pak/oc-mirror-storage

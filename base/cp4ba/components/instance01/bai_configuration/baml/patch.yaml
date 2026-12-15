@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    baml:
+      # install: false
+      # init_image:
+      #   image:
+      #     repository: cp.icr.io/cp/cp4a/bai/bai-init
+      #     tag: "24.0.1"
+    

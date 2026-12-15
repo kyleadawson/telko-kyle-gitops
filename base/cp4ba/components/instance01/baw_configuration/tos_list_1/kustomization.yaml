@@ -1,0 +1,81 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2124. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+##############################################
+#  baw_configuration.case.tos_list  
+############################################# 
+#baw_configuration.case.tos_list - object_store_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_tos_list_1_object_store_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.case.tos_list.1.object_store_name 
+      options:
+        create: true  
+#baw_configuration.case.tos_list - connection_point_name
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_tos_list_1_connection_point_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.case.tos_list.1.connection_point_name 
+      options:
+        create: true  
+#baw_configuration.case.tos_list - desktop_id 
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_tos_list_1_desktop_id  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.case.tos_list.1.desktop_id  
+      options:
+        create: true  
+#baw_configuration.case.tos_list - target_environment_name 
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_tos_list_1_target_environment_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.case.tos_list.1.target_environment_name  
+      options:
+        create: true  
+#baw_configuration.case.tos_list - is_default   
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_case_tos_list_1_is_default  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.baw_configuration.0.case.tos_list.1.is_default  
+      options:
+        create: true  

@@ -1,0 +1,36 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  ########################################################################
+  ######## IBM FileNet Content Manager Initialization configuration ######
+  ########################################################################
+  #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-initialization
+  initialize_configuration:
+    ic_css_creation:
+      # - css_text_search_server_name: "{{ meta.name }}-css-1"
+      #   css_site_name: "Initial Site"        
+      #   affinity_group_name: "aff_group"
+      #   css_text_search_server_status: 0
+      #   css_text_search_server_mode: 0
+      #   css_text_search_server_ssl_enable: "true"
+      #   css_text_search_server_credential: "RNUNEWc="
+      #   css_text_search_server_host: "{{ meta.name }}-css-svc-1.{{ meta.namespace }}.svc"
+      #   css_text_search_server_port: 8199
+    ic_css_index_area:
+      # - affinity_group_name: "aff_group"
+      #   root_dir: "/opt/ibm/indexareas"
+      #   max_indexes: 20
+      #   max_objects_per_index: 10000
+        # object_store_name: "os1"
+        # index_area_name: "os1_index_area"

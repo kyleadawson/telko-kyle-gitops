@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+#######################################################
+## Start of configuration debug values               ##
+#######################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+  annotations:
+   "ansible.operator-sdk/verbosity": "7"
+spec:
+ no_log: false
+ var_setlog_true: false
+ var_navigator_no_log: false
+ var_fncm_no_log: false
+ var_prereqs_no_log: false
+ 

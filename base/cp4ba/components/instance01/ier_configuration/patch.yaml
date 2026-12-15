@@ -1,0 +1,56 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ########################################################################
+  ########   IBM Enterprise Records configuration                 ########
+  ########################################################################
+  ier_configuration:
+    replica_count: 2
+      # arch:
+      #   amd64: "3 - Most preferred"
+      # ier_ext_tls_secret_name:
+      # ier_auth_ca_secret_name:
+      # image:
+      #   repository: cp.icr.io/cp/cp4a/ier/ier
+      #   tag: "25.0.0"
+      #   pull_policy: IfNotPresent
+      # ier_secret_name: ibm-ier-secret
+      # log:
+      #   format: json
+      # node_affinity:
+      #   custom_node_selector_match_expression: [ ]
+      # custom_annotations: { }
+      # custom_labels: { }
+      # ier_production_setting:
+      #   time_zone: Etc/UTC
+      #   jvm_initial_heap_percentage: 40
+      #   jvm_max_heap_percentage: 66
+      #   jvm_customize_options:
+      #   license: accept
+      # run_as_user:
+      # collectd_enable_plugin_write_graphite: false
+      # probe:
+      #   startup:
+      #     initial_delay_seconds: 180
+      #     period_seconds: 10
+      #     timeout_seconds: 10
+      #     failure_threshold: 6
+      #   readiness:
+      #     period_seconds: 5
+      #     timeout_seconds: 10
+      #     failure_threshold: 6
+      #   liveness:
+      #     period_seconds: 5
+      #     timeout_seconds: 5
+      #     failure_threshold: 6

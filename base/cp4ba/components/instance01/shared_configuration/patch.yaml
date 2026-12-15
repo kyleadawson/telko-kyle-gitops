@@ -1,0 +1,64 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+#https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=parameters-shared-configuration
+ shared_configuration:
+    # sc_deployment_type: "Production"
+    # sc_deployment_license: "non-production"
+    # sc_deployment_patterns: "foundation"
+    # sc_optional_components:
+    # sc_deployment_profile_size: "small"
+    image_pull_secrets:
+    - ibm-entitlement-key
+    # sc_image_repository: cp.icr.io
+    # sc_run_as_user:
+    # images:
+    #   keytool_job_container:
+    #     repository: cp.icr.io/cp/cp4a/ums/dba-keytool-jobcontainer
+    #   dbcompatibility_init_container:
+    #     repository: cp.icr.io/cp/cp4a/aae/dba-dbcompatibility-initcontainer
+    #   keytool_init_container:
+    #     repository: cp.icr.io/cp/cp4a/ums/dba-keytool-initcontainer
+    #   umsregistration_initjob:
+    #     repository: cp.icr.io/cp/cp4a/aae/dba-umsregistration-initjob
+    sc_deployment_context: "CP4A"
+    # root_ca_secret: icp4a-root-ca
+    # external_tls_certificate_secret:
+    # sc_deployment_hostname_suffix:
+    sc_deployment_platform: "OCP"
+    # storage_configuration:
+    #   sc_slow_file_storage_classname: "OVERRIDE"
+    #   sc_medium_file_storage_classname: "OVERRIDE"
+    #   sc_fast_file_storage_classname: "OVERRIDE"
+    #   sc_block_storage_classname: "OVERRIDE"
+    # sc_drivers_url:
+    # sc_seccomp_profile:
+    # enable_fips: false
+    # sc_egress_configuration:
+    #   sc_restricted_internet_access: false
+    #   sc_api_namespace:
+    #   sc_api_port:
+    #   sc_dns_namespace:
+    #   sc_dns_port:
+    # sc_ingress_enable: false
+    # sc_ingress_tls_secret_name:
+    # sc_install_automation_base: true
+    # sc_iam:
+    #   default_admin_username: "cpadmin"
+    #https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=tls-importing-certificate-external-service 
+    # trusted_certificate_list:
+    #   - externalservice1-tls-secret
+    #   - externalservice2-tls-secret
+
+

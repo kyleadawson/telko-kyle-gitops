@@ -1,0 +1,65 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+#baw_configuration_instance1_autoscaling - enabled
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_autoscaling_enabled
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.autoscaling.enabled
+      options:
+        create: true  
+#baw_configuration_instance1_autoscaling - max_replicas
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_autoscaling_max_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.autoscaling.max_replicas
+      options:
+        create: true  
+#baw_configuration_instance1_autoscaling - min_replicas
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_autoscaling_min_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.autoscaling.min_replicas
+      options:
+        create: true  
+#baw_configuration_instance1_autoscaling - target_cpu_utilization_percentage
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_autoscaling_target_cpu_utilization_percentage
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.autoscaling.target_cpu_utilization_percentage
+      options:
+        create: true  

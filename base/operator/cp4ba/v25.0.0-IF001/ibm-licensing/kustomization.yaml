@@ -1,0 +1,24 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ibm-licensing
+
+resources:
+  - namespace.yaml
+  - catalog_source.yaml
+  - ibm-licensing-operator_group.yaml
+  - ibm-licensing-subscrption.yaml
+
+generatorOptions:
+ disableNameSuffixHash: true 
+
+

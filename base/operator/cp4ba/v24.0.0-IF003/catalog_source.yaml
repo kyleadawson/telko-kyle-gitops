@@ -1,0 +1,209 @@
+################################################################################
+#
+# Licensed Materials - Property of IBM
+#
+# (C) Copyright IBM Corp. 2019. All Rights Reserved.
+#
+# US Government Users Restricted Rights - Use, duplication or
+# disclosure restricted by GSA ADP Schedule Contract with IBM Corp.
+#
+###############################################################################
+# CP4BA 24.0.0-IF003 catalog
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-cp4a-operator-catalog
+  namespace: openshift-marketplace
+spec:
+  displayName: ibm-cp4a-operator
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-cp-automation-catalog@sha256:2d00d01669ba5aba7471dcb85128b014577956b13630fc8da4e2ad3cf0c84db4
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+---
+# IBM CS Flink Operator Catalog 1.18.4 (2.0.4)
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-opencontent-flink
+  namespace: openshift-marketplace
+spec:
+  displayName: IBM CS Opencontent Flink Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: >-
+    icr.io/cpopen/ibm-opencontent-flink-operator-catalog@sha256:b1e6182101793348aaf45b77160848b09674033a2b6c910d14d3049a711bbdd7
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# IBM CS Opensearch Operator Catalog 1.1.2213
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-cs-opensearch-catalog
+  namespace: openshift-marketplace
+spec:
+  displayName: IBM CS Opencontent Opensearch Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/opencontent-elasticsearch-operator-catalog@sha256:947c8d3ea4c281fb81e53ee1f1051c1d25fcb807d3e1466d430f6bfaa81a406c
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# # IBM Certificate Manager 4.2.8
+# apiVersion: operators.coreos.com/v1alpha1
+# kind: CatalogSource
+# metadata:
+#   name: ibm-cert-manager-catalog
+#   namespace: openshift-marketplace
+# spec:
+#   displayName: ibm-cert-manager-4.2.8
+#   publisher: IBM
+#   sourceType: grpc
+#   image: icr.io/cpopen/ibm-cert-manager-operator-catalog@sha256:6268cedf6759cf544560d9f652974c14f293858c53bf747b145b4522d39701bb
+#   updateStrategy:
+#     registryPoll:
+#       interval: 45m
+# ---
+# # IBM License Manager 4.2.8
+# apiVersion: operators.coreos.com/v1alpha1
+# kind: CatalogSource
+# metadata:
+#   name: ibm-licensing-catalog
+#   namespace: openshift-marketplace
+# spec:
+#   displayName: ibm-licensing-4.2.8
+#   publisher: IBM
+#   image: icr.io/cpopen/ibm-licensing-catalog@sha256:a4c1121894a0fadd0f62415fdfe381bd92ac8afb9314539c8770c88c006ebd42
+#   sourceType: grpc
+#   updateStrategy:
+#     registryPoll:
+#       interval: 45m
+---
+# IBM Cloud Foundational Services 4.6.6
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-cs-install-catalog-v4-6-6
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: IBM CS Install Operators
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-cs-install-catalog@sha256:f97e7cb0d476edfc16a3e983596512fd6166506cc9cfc5c833581ff23affd1b0
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100    
+---
+# IBM Business Teams Service version 3.34.0
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: bts-operator-v3-34-0
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: BTS Operator
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-bts-operator-catalog@sha256:437a91f9e0cc224c32fb3d574dbe56efe5d1211f2338746e8a7e192034beae8f
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+---
+# IBM CS IM Operator Catalog 4.5.5
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-iam-operator-catalog
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: IBM IAM Operator Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-iam-operator-catalog@sha256:205906d04301c85fe006143e2fc7134cd019a7fa83d3dd94fd816b929712605e
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# IBM Zen Operator Catalog 5.1.8
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-zen-operator-catalog
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: IBM Zen Operator Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-zen-operator-catalog@sha256:d0157f7ff656b745424a4ed276ee3ee19de2507989d4c506f638adc85b440127
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# IBM Events Operator Catalog 5.0.1
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-events-operator-catalog
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: IBM Events Operator Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-events-operator-catalog@sha256:4cd92e1a78b080cc94beae89c257078314a6a0fae66e8a14512953b1c4004c09
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# Cloud Native PostgresSQL 1.18.12 (4.25.0)
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: cloud-native-postgresql-catalog
+  namespace: openshift-marketplace
+  annotations:
+    bedrock_catalogsource_priority: '1'
+spec:
+  displayName: Cloud Native Postgresql Catalog
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-cpd-cloud-native-postgresql-operator-catalog@sha256:0b46a3ec66622dd4a96d96243602a21d7a29cd854f67a876ad745ec524337a1f
+  updateStrategy:
+    registryPoll:
+      interval: 45m
+  priority: 100
+---
+# IBM FileNet Content Manager Standalone catalog.
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-fncm-operator-catalog
+  namespace: openshift-marketplace
+spec:
+  displayName: ibm-fncm-operator
+  publisher: IBM
+  sourceType: grpc
+  image: icr.io/cpopen/ibm-fncm-catalog@sha256:d87f78ab8f97116a5d3d5bb46caedc3f0256ed74a5af97b0d8d6548cebe28bc3
+  updateStrategy:
+    registryPoll:
+      interval: 45m

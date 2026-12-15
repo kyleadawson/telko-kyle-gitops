@@ -1,0 +1,36 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  ########################################
+  ## Start of configuration for LDAP/AD ##
+  ########################################
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-ldap-parameters
+  ldap_configuration:
+    lc_selected_ldap_type: "IBM Security Directory Server"
+    lc_ldap_precheck: true
+    lc_ldap_server: "OVERRIDE"
+    lc_ldap_port: "OVERRIDE"
+    lc_bind_secret: ldap-bind-secret
+    lc_ldap_base_dn: "OVERRIDE"
+    lc_ldap_ssl_enabled: false
+    lc_ldap_user_name_attribute: "*:uid"
+    lc_ldap_user_display_name_attr: "cn"
+    lc_ldap_group_base_dn: "OVERRIDE"
+    lc_ldap_group_name_attribute: "*:cn"
+    lc_ldap_group_display_name_attr: "cn"
+    lc_ldap_group_membership_search_filter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+    lc_ldap_group_member_id_map: "groupofnames:member"
+    tds:
+     lc_user_filter: "(&(cn=%v)(objectclass=person))"
+     lc_group_filter: "(&(cn=%v)(|(objectclass=groupofnames)(objectclass=groupofuniquenames)(objectclass=groupofurls)))"

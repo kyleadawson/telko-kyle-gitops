@@ -1,0 +1,72 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  initialize_configuration:
+    ic_domain_creation:
+      # domain_name: "P8DOMAIN"
+      # encryption_key: "128"
+    # ic_ldap_creation:
+    #   ic_ldap_admin_user_name:
+    #   - "CEAdmin"
+    #   ic_ldap_admins_groups_name:
+    #   - "P8Administrators"
+    ic_obj_store_creation:
+      object_stores:
+      - oc_cpe_obj_store_display_name: "OVERRIDE"
+        # oc_cpe_obj_store_symb_name: "os1"
+        # oc_cpe_obj_store_conn:
+        #   name: "OS1_connection"
+        #   dc_os_datasource_name: "FNOS1DS" 
+        #   dc_os_xa_datasource_name: "FNOS1DSXA" 
+        # oc_cpe_obj_store_admin_user_groups:
+        # - "P8Administrators"
+        # oc_cpe_obj_store_enable_content_event_emitter: true
+        # oc_cpe_obj_store_enable_compression: false
+    ic_css_creation:
+      # - css_site_name: "OVERRIDE"
+        # css_text_search_server_name: "{{ meta.name }}-css-1"
+        # affinity_group_name: "aff_group"
+        # css_text_search_server_status: 0
+        # css_text_search_server_mode: 0
+        # css_text_search_server_ssl_enable: "true"
+        # css_text_search_server_credential: "RNUNEWc="
+        # css_text_search_server_host: "{{ meta.name }}-css-svc-1.{{ meta.namespace }}.svc"
+        # css_text_search_server_port: 8199
+    ic_css_index_area:
+      # - object_store_name: "OVERRIDE"
+        # index_area_name: "os1_index_area"
+        # affinity_group_name: "aff_group"
+        # root_dir: "/opt/ibm/indexareas"
+        # max_indexes: 20
+        # max_objects_per_index: 10000
+    ic_enable_cbr:
+      # - object_store_name: "OVERRIDE"
+        # class_name: "Document"
+        # indexing_languages: "en"
+    # ic_icn_init_info:
+      # icn_repos:
+      # - add_repo_id: "OVERRIDE"
+        # add_repo_ce_wsi_url: "https://{{ meta.name }}-cpe-stateless-svc.{{ meta.namespace }}.svc:9443/wsi/FNCEWS40MTOM/"
+        # add_repo_os_sym_name: "os1"
+        # add_repo_os_dis_name: "os1"
+        # add_repo_workflow_enable: false
+        # add_repo_work_conn_pnt: "pe_conn_os1:1"
+        # add_repo_protocol: "FileNetP8WSI"
+      # icn_desktop:
+      # - add_desktop_id: "OVERRIDE"
+        # add_desktop_name: "demo"
+        # add_desktop_description: "Demo desktop"
+        # add_desktop_is_default: false
+        # add_desktop_repo_id: "demo_repo1"
+        # add_desktop_repo_workflow_enable: false

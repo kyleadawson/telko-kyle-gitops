@@ -1,0 +1,89 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+resources:
+#  - service-account-for-starter.yaml
+
+generatorOptions:
+ disableNameSuffixHash: true 
+
+replacements:
+#Storage - sc_dynamic_storage_classname  
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_dynamic_storage_classname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_dynamic_storage_classname
+      options:
+        create: true  
+#Storage - sc_slow_file_storage_classname   
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_slow_file_storage_classname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_slow_file_storage_classname
+      options:
+        create: true              
+#Storage - sc_medium_file_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_medium_file_storage_classname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_medium_file_storage_classname
+      options:
+        create: true   
+#Storage - sc_fast_file_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_fast_file_storage_classname
+      options:
+        create: true   
+#Storage - sc_block_storage_classname
+  - source:
+     name: kustomize-env-map
+     kind: ConfigMap
+     fieldPath: data.sc_block_storage_classname
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.shared_configuration.storage_configuration.sc_block_storage_classname
+      options:
+        create: true   

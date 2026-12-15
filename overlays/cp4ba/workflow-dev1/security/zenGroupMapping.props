@@ -1,0 +1,62 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+# Foundational Zen Platform Roles
+# Default Role Names
+# https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.14.0?topic=users-predefined-roles-permissions
+#################################
+#Every user mapped from your LDAP registry into the Cloud Pak generally requires one of these global foundational UI roles to log in successfully:
+#zen_administrator_role (Administrator): The highest level platform role. Necessary for executing the user/group REST endpoints, mapping access control, and defining custom roles.
+#zen_user_role (User): The base access role required for standard platform users to securely hit the Zen reverse proxy "front door" route.
+#
+#Core Automation Roles (CP4BA Specific)
+############################################################
+#These roles directly dictate what cross-capability automation tools a user can access:
+#iaf-automation-developer (Automation Developer): Allows developers to build workflows, create applications inside Business Automation Studio (BAS), and access the visual design interfaces.
+#iaf-automation-admin (Automation Administrator): Full administrative control over Cloud Pak capabilities, configurations, runtime settings, and deployment patterns.
+#iaf-automation-analyst (Automation Analyst): Provides permissions focused on monitoring metrics, exploring dashboards, analyzing operational workflow data, and running insights.
+#iaf-automation-operator (Automation Operator): Grants operational access to manage system health, view environments, and configure basic operational tasks without structural developer rights.#
+
+
+#Predefined Platform Roles for BAI
+#######################################
+#Depending on what a user needs to achieve in the Business Performance Center (BPC) or with the raw event processing, they are assigned one of these core identifier roles:
+#https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=templates-setting-template-permissions
+
+#iaf-automation-admin (Automation Admin)
+#        Target Audience: Full Admins.
+#        Capabilities: This is the primary role for admin BAI users. It grants access to the Business Performance Center. Users can create custom metrics, design charts, build real-time monitoring dashboards, and share insights.
+#iaf-automation-analyst (Automation Analyst)
+#        Target Audience: Business users, dashboard authors, and operations managers.
+#        Capabilities: This is the primary role for standard BAI users. It grants access to the Business Performance Center. Users can create custom metrics, design charts, build real-time monitoring dashboards, and share insights.
+#iaf-automation-admin (Automation Administrator)
+#        Target Audience: System administrators and data engineers.
+#        Capabilities: Full control over BAI configurations. This includes managing processing pipelines, administering the internal OpenSearch/Elasticsearch data storage backend, altering indices, and configuring the overall event emitter properties across connected components like BAW.
+#iaf-automation-developer (Automation Developer)
+#        Target Audience: Automation application creators.
+#        Capabilities: Provides access to look up and incorporate tracking metrics and business KPI schemas while authoring apps inside Business Automation Studio (BAS) before deploying them.
+
+# ODM Roles
+# https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/25.0.0?topic=access-managing-user-permissions 
+# odm_admin_role
+# odm_runtime_admin_role
+# odm_business_user_role
+# odm_runtime_user_role
+
+#Supports Up to 50 Entries(Continuous order not required)
+#########################################
+ZEN_1_GROUP_NAME="CPUsers"
+ZEN_1_GROUP_DESCRIPTION="CP Users Group"
+ZEN_1_GROUP_ROLE='["zen_user_role"]'
+ZEN_1_GROUP_LDAP_GROUP="CP4Users"
+
+ZEN_2_GROUP_NAME="CP4Administrators"
+ZEN_2_GROUP_DESCRIPTION="CP Administrators Group"
+ZEN_2_GROUP_ROLE='["zen_administrator_role" , "iaf-automation-admin", "iaf-automation-developer", "iaf-automation-analyst", "iaf-automation-operator"]'
+ZEN_2_GROUP_LDAP_GROUP="CP4Administrators,cp4admins"

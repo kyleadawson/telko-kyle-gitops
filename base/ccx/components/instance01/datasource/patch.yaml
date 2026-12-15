@@ -1,0 +1,41 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  ###########################################
+  ## Start of configuration for Datasource ##
+  ###########################################
+  datasource_configuration:
+    dc_ssl_enabled: false
+    database_precheck: true
+
+    #######################################################
+    ## Start of configuration for Datasources ICN        ##
+    #######################################################
+    dc_icn_datasource:
+      dc_database_type: "OVERRIDE"
+      dc_common_icn_datasource_name: "ECMClientDS"
+      database_servername: OVERRIDE
+      database_port: "OVERRIDE"
+      database_name: "OVERRIDE"
+
+    ########################################################
+    ## Start of configuration for Datasources GCD         ##
+    ########################################################
+    dc_gcd_datasource:
+      dc_database_type: "OVERRIDE"
+      dc_common_gcd_datasource_name: "FNGCDDS"
+      dc_common_gcd_xa_datasource_name: "FNGCDDSXA"
+      database_servername: OVERRIDE
+      database_name: "OVERRIDE"
+      database_port: "OVERRIDE"

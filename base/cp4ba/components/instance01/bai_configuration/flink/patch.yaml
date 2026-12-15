@@ -1,0 +1,98 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    flink:
+      # # Use this parameter to set the number of flink job manager pod replicas. The default value is 1.
+      # # If set to a value greater than 1, Flink HA (high-availability) will be enabled.
+      # job_manager_replicas: 1
+              
+      # # Use this parameter to increase log verbosity when Flink jobs process events from custom sources through the event forwarder.
+      # # Valid values: info and trace. Default: info
+      # log_level: trace
+      # # Set this parameter to true to increase log verbosity when Flink jobs process fixed-format events.
+      # # Valid values: true and false. Default: false
+      # verbose_logs: true
+
+      # # The total size of the Flink task manager process.
+      # # Corresponding Flink parameter: taskmanager.memory.process.size
+      # # Valid units: https://ci.apache.org/projects/flink/flink-docs-release-1.11/api/java/org/apache/flink/configuration/MemorySize.MemoryUnit.html
+      # # Default: 1728mb
+      # task_manager_memory: '1728mb'
+      # # The total size of the Apache Flink job manager process.
+      # # Corresponding Flink parameter: jobmanager.memory.process.size
+      # # Valid units: https://ci.apache.org/projects/flink/flink-docs-release-1.11/api/java/org/apache/flink/configuration/MemorySize.MemoryUnit.html
+      # # Default: 1728mb
+      # job_manager_memory: '1728mb'
+      # # The number of CPUs that are used by Flink task managers (in CPU units).
+      # # Corresponding Flink parameter: kubernetes.taskmanager.cpu
+      # # Default: 1
+      # task_manager_cpu: 1
+
+      # # The number of create, delete and update actions to be performed on document indexes in a single request.
+      # # Default: 1
+      # elasticsearch_max_actions: 1
+      # # The time interval at which to flush the buffered actions, regardless of the number or size of buffered actions.
+      # # If set to -1, a flush internal of 2000 ms is applied when elasticsearch_max_actions is larger than 1, and
+      # # the buffer is flushed immediately when elasticsearch_max_actions is 1.
+      # # Otherwise, the specified interval is used.
+      # # Default: -1
+      # elasticsearch_flush_interval_ms: -1
+
+      # # The interval between checkpoints of an Apache Flink jobs (in milliseconds). Default: 5000
+      # job_checkpointing_interval: 5000
+      # # The name of a ConfigMap object that is already deployed to Kubernetes and contains RocksDB properties for Flink.
+      # # Optional. Default: none.
+      # rocks_db_properties_config_map: ""
+
+      # # Optional: Enables SSL with an existing certificate for the automatic creation of the OpenShift route
+      # # for the Flink UI.
+      # # If not specified, the value of shared_configuration.external_tls_certificate_secret parameter is used.
+      # # If this later parameter is not present, the operator generates a self-signed certificate.
+      # external_tls_secret_name: "{{ meta.name }}-bai-flink-ui-external-tls-secret"
+      # # Optional. The Certificate Authority (CA) used to sign the external TLS secret for the automatic creation
+      # # of the OpenShift route for the Flink UI.
+      # # If you do not want to provide a CA to sign the external TLS certificate, leave this parameter empty.
+      # external_tls_ca_secret_name:
+
+      # # The parameters below configure the memory and CPU requests and limits at Kubernetes level.
+      # # For the valid units of memory requests and limits,
+      # # see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory.
+      # # For the valid units of CPU requests and limits,
+      # # see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu.
+      # # The default values are those included below.
+      # #
+      # # The memory request for pods of Apache Flink task managers.
+      # task_manager_memory_request: '1728Mi'
+      # # The memory limit for pods of Flink task managers.
+      # task_manager_memory_limit: '1728Mi'
+      # # The CPU request for pods of Apache Flink task managers.
+      # task_manager_cpu_request: 1
+      # # The CPU limit for pods of Apache Flink task managers.
+      # task_manager_cpu_limit: 1
+      # # The memory request for pods of Apache Flink job managers.
+      # job_manager_memory_request: '1728Mi'
+      # # The memory limit for pods of Apache Flink job managers.
+      # job_manager_memory_limit: '1728Mi'
+      # # The CPU request for pods of Apache Flink job managers.
+      # job_manager_cpu_request: 1
+      # # The CPU limit for pods of Apache Flink job managers.
+      # job_manager_cpu_limit: 1
+      # # The number of additional Flink task managers that must be created to host custom Processing Applications.
+      # # Required only if using custom Processing Applications.
+      # # Default: 0
+      # additional_task_managers: 0

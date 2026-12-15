@@ -1,0 +1,15 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+- op: add #action
+  path: "/spec/workflow_authoring_configuration/case/tos_list/-"
+  value: 
+    object_store_name: "OVERRIDE"
+
+   

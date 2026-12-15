@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  datasource_configuration:
+    dc_odm_datasource:
+      dc_database_type: "OVERRIDE"
+      database_servername: "OVERRIDE"
+      dc_common_database_port: "OVERRIDE"
+      dc_common_database_name: "OVERRIDE"
+      dc_common_database_url: ""
+      dc_common_database_instance_secret: "OVERRIDE"
+      dc_common_ssl_enabled: false
+      dc_ssl_secret_name: ""
+

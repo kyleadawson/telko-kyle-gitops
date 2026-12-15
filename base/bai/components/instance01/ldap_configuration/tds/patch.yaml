@@ -1,0 +1,18 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: InsightsEngine
+metadata:
+  name: baideployment01
+spec:
+  ldap_configuration:
+    tds:
+    #       lc_user_filter: "(&(cn=%v)(objectclass=person))"
+    #       lc_group_filter: "(&(cn=%v)(|(objectclass=groupofnames)(objectclass=groupofuniquenames)(objectclass=groupofurls)))"

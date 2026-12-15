@@ -1,0 +1,38 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ##############################################################################
+  ########                  IBM Business Studio configuration           ########
+  ##############################################################################
+  bastudio_configuration:
+    # admin_secret_name: "bas-admin-secret"
+    # admin_user: "basadmin"
+    database:
+    #   #-----------------------------------------------------------------------
+    #   # Configuration required for configure DB2 for BA Studio server
+    #   # If you are not going to use DB2. Please comment out this section
+    #   #-----------------------------------------------------------------------
+    #   # Operator will now have a capability to automatically provision an EDBPostgres instance upon request for Production/Enterprise deployment
+    #   # If you want PostgresDB to be created for a bastudio database, set this parameter to true
+    #   # When you set dc_use_postgres to true, please ensure that the fields for host, port, and certificate_secret_name are left empty, and also set ssl_enabled to true.
+    #   dc_use_postgres: false
+    #   # Provide the database server hostname for BAStudio use
+    #   host: "9.46.193.85"
+    #   name: "BASDB"
+      port: "50000"
+    #   alternative_host: ""
+    #   alternative_port: ""
+    #   type: "db2"
+    #   ssl_enabled: false
+    #   certificate_secret_name: ""  

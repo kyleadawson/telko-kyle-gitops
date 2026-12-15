@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+  labels:
+    app.kubernetes.io/instance: ibm-dba
+    app.kubernetes.io/managed-by: ibm-dba
+    app.kubernetes.io/name: ibm-dba
+    cp4ba.ibm.com/backup-type: mandatory
+    app.kubernetes.io/built-by: ibm-technology-expert-labs
+    app.kubernetes.io/built-with: telko
+    app.kubernetes.io/built-version: v1.7
+  

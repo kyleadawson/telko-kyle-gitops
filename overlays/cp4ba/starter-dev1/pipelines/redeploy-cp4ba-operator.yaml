@@ -1,0 +1,37 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: redeploy-cp4ba-operator-cp4ba-starter-dev1
+spec:
+  params:
+    - name: SECRET
+      value: cp4ba-starter-dev1
+    - name: SECRET_NAMESPACE
+      value: telko-pipelines
+    - name: OPERATOR_VERSION
+      value: 25.0.0
+    - name: NAMESPACE
+      value: cp4ba-starter-dev1
+    - name: AIR_GAP
+      value: 'No'
+    - name: CP4BA_USER
+      value: telkoadmin
+    - name: CP4BA_DEPLOYMENT_TYPE
+      value: starter
+    - name: GITOPS_APP_YAML
+      value: overlays/cp4ba/starter-dev1/gitops/application.yaml
+  pipelineRef:
+    name: redeploy-cp4ba-operator
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  timeouts:
+    pipeline: 1h0m0s

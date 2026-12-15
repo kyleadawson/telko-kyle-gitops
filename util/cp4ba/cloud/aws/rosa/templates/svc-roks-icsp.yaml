@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: roks-icsp
+  name: svc-roks-icsp
+  namespace: kube-system
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 3000
+  selector:
+    app: roks-icsp
+  sessionAffinity: None
+  type: ClusterIP

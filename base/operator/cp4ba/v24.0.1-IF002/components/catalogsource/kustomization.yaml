@@ -1,0 +1,171 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+# CatalogSource - ibm-cp4a-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cp4a-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-opencontent-flink
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-opencontent-flink
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-cs-opensearch-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cs-opensearch-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# # CatalogSource - ibm-cert-manager-catalog
+#   - source:
+#       name: cp4ba-operator-env
+#       kind: ConfigMap
+#       fieldPath: data.namespace
+#     targets:
+#     - select:
+#         name: ibm-cert-manager-catalog
+#         kind: CatalogSource
+#       fieldPaths:
+#       - metadata.namespace
+#       options:
+#         create: true  
+
+# # CatalogSource - ibm-licensing-catalog
+#   - source:
+#       name: cp4ba-operator-env
+#       kind: ConfigMap
+#       fieldPath: data.namespace
+#     targets:
+#     - select:
+#         name: ibm-licensing-catalog
+#         kind: CatalogSource
+#       fieldPaths:
+#       - metadata.namespace
+#       options:
+#         create: true  
+
+# CatalogSource - ibm-cs-install-catalog-v4-11-0
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-cs-install-catalog-v4-11-0
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-bts-operator-catalog-v3-35-2
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-bts-operator-catalog-v3-35-2
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-iam-operator-catalog-4-10-0
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-iam-operator-catalog-4-10-0
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+      
+# CatalogSource - ibm-zen-operator-catalog-6-1-0
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-zen-operator-catalog-6-1-0
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+  
+# CatalogSource - ibm-events-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-events-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - cloud-native-postgresql-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: cloud-native-postgresql-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  
+
+# CatalogSource - ibm-fncm-operator-catalog
+  - source:
+      name: cp4ba-operator-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - metadata.namespace
+      options:
+        create: true  

@@ -1,0 +1,36 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+# #############################################
+# #initialize_configuration - ic_enable_cbr:
+# #############################################
+#initialize_configuration.ic_enable_cbr - object_store_name
+  - source:
+      name: kustomize-cpe-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_enable_cbr_0_object_store_name
+      options:
+        create: true 
+    targets:
+    - select:
+        name: fncmdeploy01
+        kind: FNCMCluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_enable_cbr.0.object_store_name
+      options:
+        create: true 

@@ -1,0 +1,109 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: InsightsEngine
+
+replacements:
+#tds_lc_user_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_tds_lc_user_filter
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.tds.lc_user_filter
+      options:
+        create: true  
+#lc_group_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_tds_lc_group_filter
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.tds.lc_group_filter
+      options:
+        create: true  
+#lc_group_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_tds_lc_group_filter
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.tds.lc_group_filter
+      options:
+        create: true  
+#ad_lc_ad_gc_host
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_ad_lc_ad_gc_host
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.ad.lc_ad_gc_host
+      options:
+        create: true  
+#ad_lc_ad_gc_port
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_ad_lc_ad_gc_port
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.ad.lc_ad_gc_port
+      options:
+        create: true  
+#ad_lc_group_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_ad_lc_group_filter
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.ad.lc_group_filter
+      options:
+        create: true  
+#ad_lc_user_filter
+  - source:
+     name: kustomize-ldap-env-map
+     kind: ConfigMap
+     fieldPath: data.id4_ad_lc_user_filter
+    targets:
+    - select:
+        name: baideployment01
+        kind: InsightsEngine
+      fieldPaths: 
+      - spec.ldap_configuration_2.ad.lc_user_filter
+      options:
+        create: true  

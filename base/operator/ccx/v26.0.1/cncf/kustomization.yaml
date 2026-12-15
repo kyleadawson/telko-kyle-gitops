@@ -1,0 +1,82 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+resources:
+ - namespace.yaml
+ - fncmclusters_v1_fncmclusters_crd.yaml
+ - operator_group.yaml
+ - operator.yaml
+#  - role_binding.yaml
+#  - role.yaml
+#  - service_account.yaml
+ -  operator-shared-pvc.yaml
+ -  subscription.yaml
+
+
+ 
+generatorOptions:
+ disableNameSuffixHash: true
+
+##########################################
+#  
+##########################################
+replacements:
+# ClusterRoleBinding - namespace
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: cp4ba-fncms-role-binding
+        kind: ClusterRoleBinding
+      fieldPaths:
+      - subjects.0.namespace
+      options:
+        create: true  
+# OperatorGroup
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: ibm-fncm-operator-catalog-group
+        kind: OperatorGroup
+      fieldPaths:
+      - spec.targetNamespaces.0
+      options:
+        create: true      
+
+       
+# NameSpace - sourceNamespace
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: fncm-ns
+        kind: Namespace
+      fieldPaths: 
+      - metadata.name
+      options:
+        create: true        
+  - source:
+      name: cp4ba-operator-fncm-env
+      kind: ConfigMap
+      fieldPath: data.namespace
+    targets:
+    - select:
+        name: fncm-ns
+        kind: Namespace
+      fieldPaths: 
+      - metadata.labels.name
+      options:
+        create: true   

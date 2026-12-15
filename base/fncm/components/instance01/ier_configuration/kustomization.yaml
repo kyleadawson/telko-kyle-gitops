@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: FNCMCluster
+
+replacements:
+##############################################
+#instance01-ier_configuration:
+  # - source:
+  #     name: kustomize-ier-env-map
+  #     kind: ConfigMap
+  #     fieldPath: data.ier-????
+  #   targets:
+  #   - select:
+  #       name: fncmdeploy01
+  #       kind: FNCMCluster
+  #     fieldPaths: 
+  #     - spec.ier_configuration.??
+  #     options:
+  #       create: true  

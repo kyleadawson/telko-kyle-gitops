@@ -1,0 +1,275 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+##############################################
+#  baw_configuration - Base 
+############################################# 
+#baw_configuration_instance1  - replicas
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.baw_configuration_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.replicas
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Resources
+############################################# 
+#baw_configuration_instance1_resources_requests  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_requests_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources.requests.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_requests  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_requests_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources.requests.memory
+      options:
+        create: true  
+#baw_configuration_instance1_resources_limits  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources.limits.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_limits  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources.limits.memory
+      options:
+        create: true  
+##############################################
+#  baw_configuration - JMS
+############################################# 
+#baw_configuration_instance1_jms  - storage_size
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_storage_size
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.storage_size
+      options:
+        create: true  
+#baw_configuration_instance1_jms  - storage_persistent
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_storage_persistent
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.storage_persistent
+      options:
+        create: true  
+#baw_configuration_instance1_jms  - resources_requests_cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_resources_requests_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.resources.requests.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_jms  - resources_requests_memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_resources_requests_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.resources.requests.memory
+      options:
+        create: true  
+  #baw_configuration_instance1_jms  - resources_limits_cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_resources_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.resources.limits.cpu
+      options:
+        create: true  
+  #baw_configuration_instance1_jms  - resources_limits_memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_jms_resources_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.jms.resources.limits.memory
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Resources Init
+############################################# 
+#baw_configuration_instance1_resources_init_requests  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_requests_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init.requests.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_requests  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_requests_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init.requests.memory
+      options:
+        create: true  
+#baw_configuration_instance1_resources_init_limits  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init.limits.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_init_limits  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init.limits.memory
+      options:
+        create: true  
+##############################################
+#  baw_configuration - Resources Init Heavy Job
+############################################# 
+#baw_configuration_instance1_resources_init_heavy_job_requests  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_heavy_job_requests_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init_heavy_job.requests.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_init_heavy_job_requests  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_heavy_job_requests_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init_heavy_job.requests.memory
+      options:
+        create: true  
+#baw_configuration_instance1_resources_heavy_job_init_limits  - cpu
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_heavy_job_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init_heavy_job.limits.cpu
+      options:
+        create: true  
+#baw_configuration_instance1_resources_init_heavy_job_limits  - memory
+  - source:
+     name: kustomize-baw-runtime-env-map
+     kind: ConfigMap
+     fieldPath: data.instance1_resources_init_heavy_job_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.baw_configuration.0.resources_init_heavy_job.limits.memory
+      options:
+        create: true 

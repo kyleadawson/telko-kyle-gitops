@@ -1,0 +1,23 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cp4ba-cocument-processing-dev1
+
+resources:
+  - iaf-zen-cpdservice.yaml
+  - ibmcloud-cluster-info.yaml
+  - cs-onprem-tenant-config.yaml
+  
+generatorOptions:
+ disableNameSuffixHash: true 
+
+

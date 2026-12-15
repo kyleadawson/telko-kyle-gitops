@@ -1,0 +1,73 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+##############################################
+#  workflow_authoring_configuration  
+############################################# 
+#workflow_authoring_configuration.content_integration  - domain_name
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_content_integration_domain_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.content_integration.domain_name
+      options:
+        create: true  
+#workflow_authoring_configuration.content_integration  - object_store_name
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_content_integration_object_store_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.content_integration.object_store_name
+      options:
+        create: true  
+#workflow_authoring_configuration.case - domain_name  
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_domain_name  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.domain_name 
+      options:
+        create: true  
+#workflow_authoring_configuration.case - object_store_name_dos  
+  - source:
+     name: kustomize-baw-auth-env-map
+     kind: ConfigMap
+     fieldPath: data.workflow_authoring_configuration_case_object_store_name_dos  
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+        - spec.workflow_authoring_configuration.case.object_store_name_dos
+      options:
+        create: true  

@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-ldap-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"  
+data:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################4
+# LDAP
+# https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-ldap-parameters
+  lc_ldap_server: "api.itz-310000h2gb-0ea4pt5a.cp.fyre.ibm.com"
+  lc_ldap_port: "389"
+  lc_ldap_base_dn: "dc=ibm,dc=com"
+  lc_ldap_group_base_dn: "ou=Groups,dc=ibm,dc=com"

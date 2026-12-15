@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name:  ibmcloud-cluster-info
+data:
+  # proxy_address: "" 
+  # cluster_router_https_port: '443' 
+  # cluster_router_http_port: '80'
+  # im_idprovider_endpoint: 'https://platform-identity-provider.cp4ba-content-dev1.svc:4300'
+  cluster_address: cp-console.content.cp4ba.tel-aws01-ocp.com
+  # cluster_name: mycluster
+  # cluster_kube_apiserver_port: '6443'
+  # cluster_kube_apiserver_host: api.itz-310000h2gb-06mzvpi5.cp.fyre.ibm.com
+  cluster_address_auth: cp-console.content.cp4ba.tel-aws01-ocp.com
+  cluster_endpoint: 'https://cp-console.content.cp4ba.tel-aws01-ocp.com'
+  # im_idmgmt_endpoint: 'https://platform-identity-management.cp4ba-content-dev1.svc:4500'

@@ -1,0 +1,66 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+#############################################
+#instance01-css - requests_cpu
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.css_resources_requests_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ecm_configuration.css.resources.requests.cpu
+      options:
+        create: true 
+#instance01-css - requests_memory
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.css_resources_requests_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ecm_configuration.css.resources.requests.memory
+      options:
+        create: true 
+#instance01-css - limits_cpu
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.css_resources_limits_cpu
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ecm_configuration.css.resources.limits.cpu
+      options:
+        create: true 
+#instance01-css - limits_memory
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.css_resources_limits_memory
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ecm_configuration.css.resources.limits.memory
+      options:
+        create: true 

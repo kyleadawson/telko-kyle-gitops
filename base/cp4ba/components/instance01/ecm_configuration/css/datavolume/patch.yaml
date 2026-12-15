@@ -1,0 +1,38 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  shared_configuration:
+    sc_content_initialization:
+      css: false
+  ecm_configuration:
+    ####################################
+    ## Start of configuration for CSS ##
+    ####################################
+    css:
+      datavolume:
+        existing_pvc_for_css_cfgstore: 
+          name: "css-cfgstore"
+          size: 1Gi
+        existing_pvc_for_css_logstore: 
+          name: "css-logstore"
+          size: 1Gi
+        existing_pvc_for_css_tmpstore: 
+          name: "css-tempstore"
+          size: 1Gi
+        existing_pvc_for_index: 
+          name: "css-indexstore"
+          size: 1Gi
+        existing_pvc_for_css_customstore: 
+          name: "css-customstore"
+          size: 1Gi

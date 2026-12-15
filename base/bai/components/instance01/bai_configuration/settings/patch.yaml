@@ -1,0 +1,27 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: InsightsEngine
+metadata:
+  name: baideployment01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    settings:
+      # # Set it to true to enable Apache Kafka data egress. Default: false.
+      # egress: true
+      # # Provide configuration of Apache Kafka topics.
+      # # All topics must be prefixed with icp4ba-bai
+      # # If not set, topics with default names as below are created.
+      # ingress_topic: "icp4ba-bai-ingress"
+      # egress_topic: "icp4ba-bai-egress"
+      # service_topic: "icp4ba-bai-service"

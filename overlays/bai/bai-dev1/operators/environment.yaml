@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: bai-operator-env
+data:
+  namespace: "bai-dev1"
+  cluster-role-binding-name: "bai-role-binding-dev1"

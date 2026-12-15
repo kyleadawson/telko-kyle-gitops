@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+- op: add #action
+  path: "/spec/datasource_configuration/dc_os_datasources/-"
+  value: 
+     #######################################################
+     ## Start of configuration for Datasources OS3       ##
+     #######################################################
+     dc_os_label: "OVERRIDE"
+     dc_database_type: "OVERRIDE"
+     dc_common_os_datasource_name: "OVERRIDE"
+     dc_common_os_xa_datasource_name: "OVERRIDE"
+     database_port: "OVERRIDE"
+     database_ssl_secret_name: "OVERRIDE"
+      # dc_oracle_os_jdbc_url: "OVERRIDE"

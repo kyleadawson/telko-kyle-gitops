@@ -1,0 +1,33 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    # persistence:
+    #   useDynamicProvisioning: true
+    # bai_secret: ""
+    # image_credentials:
+    #   registry: cp.icr.io/cp/cp4a
+    # image_pull_policy: "IfNotPresent"
+    # kafka:
+    #   auto_offset_reset: latest
+    #   properties_config_map: ""
+    #   socket_timeout_ms: 10000
+    # settings:
+    #   egress: true
+    #   ingress_topic: "icp4ba-bai-ingress"
+    #   egress_topic: "icp4ba-bai-egress"
+    #   service_topic: "icp4ba-bai-service"

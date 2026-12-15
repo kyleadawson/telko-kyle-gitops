@@ -1,0 +1,44 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: icp4a.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ldap_configuration:
+    scim_configuration_iam:
+      user_unique_id_attribute: "OVERRIDE"
+      # user_name_attribute: "sAMAccountName"
+      # user_principal_name_attribute: "sAMAccountName"
+      # user_display_name_attribute: "displayName"
+      # user_given_name_attribute: "givenName"
+      # user_family_name_attribute: "sn"
+      # user_full_name_attribute: "cn"
+      # user_external_id_attribute: "dn"
+      # user_emails_attribute: "mail"
+      # user_created_attribute: "whenCreated"
+      # user_lastmodified_attribute: "whenChanged"
+      # user_phonenumbers:
+      # - value: "mobile"
+      #   type: "mobile"
+      # - value: "telephoneNumber"
+      #   type: "work"
+      # user_object_class_attribute: "person"
+      # user_groups_attribute: "memberOf"
+      group_unique_id_attribute: "OVERRIDE"
+      # group_name_attribute: "cn"
+      # group_principal_name_attribute: "cn"
+      # group_display_name_attribute: "cn"
+      # group_external_id_attribute: "dn"
+      # group_created_attribute: "whenCreated"
+      # group_lastmodified_attribute: "whenChanged"
+      # group_object_class_attribute: "group"
+      # group_members_attribute: "member"
+   

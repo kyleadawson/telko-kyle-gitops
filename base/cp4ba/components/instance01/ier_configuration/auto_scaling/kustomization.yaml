@@ -1,0 +1,67 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+##############################################
+#instance01 ier - auto_scaling_enabled
+  - source:
+      name: kustomize-ier-env-map
+      kind: ConfigMap
+      fieldPath: data.ier_auto_scaling_enabled
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ier_configuration.auto_scaling.enabled
+      options:
+        create: true 
+#instance01 ier - auto_scaling_max_replicas
+  - source:
+      name: kustomize-ier-env-map
+      kind: ConfigMap
+      fieldPath: data.ier_auto_scaling_max_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ier_configuration.auto_scaling.max_replicas
+      options:
+        create: true 
+#instance01 ier - auto_scaling_min_replicas
+  - source:
+      name: kustomize-ier-env-map
+      kind: ConfigMap
+      fieldPath: data.ier_auto_scaling_min_replicas
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ier_configuration.auto_scaling.min_replicas
+      options:
+        create: true 
+#instance01 ier - auto_scaling_target_cpu_utilization_percentage
+  - source:
+      name: kustomize-ier-env-map
+      kind: ConfigMap
+      fieldPath: data.ier_auto_scaling_target_cpu_utilization_percentage
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.ier_configuration.auto_scaling.target_cpu_utilization_percentage
+      options:
+        create: true 
+

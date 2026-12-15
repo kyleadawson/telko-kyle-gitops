@@ -1,0 +1,8 @@
+shared:
+  database:
+    allowNonPostgresql: false
+    type: postgresql
+    driver: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/artifactory
+    username: artifactory
+    password: password

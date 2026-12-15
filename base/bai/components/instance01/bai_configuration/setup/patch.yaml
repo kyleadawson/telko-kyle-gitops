@@ -1,0 +1,40 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: InsightsEngine
+metadata:
+  name: baideployment01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    # Setup of Elasticsearch for BAI.
+    setup:
+      # image:
+      #   repository: cp.icr.io/cp/cp4a/bai/bai-setup
+      #   tag: "25.0.0"
+      # # The back-off limit property specifies the number of retries before the setup job is considered failed. Default: 6.
+      # backoff_limit: 7
+      # resources:
+      #   requests:
+      #     # The minimum memory required, including JVM heap and file system cache, to start the setup pod.
+      #     memory: "350Mi"
+      #     # The minimum amount of CPU required to start the setup pod.
+      #     cpu: "200m"
+      #     # The minimum ephemeral storage required to start the setup pod.
+      #     ephemeral_storage: "500Mi"
+      #   limits:
+      #     # The maximum memory, including JVM heap and file system cache, to allocate to the setup pod.
+      #     memory: "350Mi"
+      #     # The maximum amount of CPU required to allocate to the setup pod.
+      #     cpu: "200m"
+      #     # The maximum ephemeral storage required to allocate to the setup pod.
+      #     ephemeral_storage: "500Mi"

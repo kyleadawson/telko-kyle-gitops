@@ -1,0 +1,18 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-navigator-parameters
+    navigator_configuration:
+      auto_scaling: 
+        enabled: false

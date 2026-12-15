@@ -1,0 +1,157 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+replacements:
+# CatalogSource - ibm-bai-operator-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-bai-operator-catalog
+    targets:
+    - select:
+        name: ibm-cp4a-operator-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# CatalogSource - ibm-opencontent-flink
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-opencontent-flink
+    targets:
+    - select:
+        name: ibm-opencontent-flink
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# CatalogSource - ibm-cs-opensearch-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-cs-opensearch-catalog
+    targets:
+    - select:
+        name: ibm-cs-opensearch-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# # CatalogSource - ibm-cert-manager-catalog
+#   - source:
+#       name: bai-operator-env
+#       kind: ConfigMap
+#       fieldPath: data.image-ibm-cert-manager-catalog
+#     targets:
+#     - select:
+#         name: ibm-cert-manager-catalog
+#         kind: CatalogSource
+#       fieldPaths:
+#       - spec.image
+#       options:
+#         create: true  
+
+# CatalogSource - ibm-licensing-catalog
+#   - source:
+#       name: bai-operator-env
+#       kind: ConfigMap
+#       fieldPath: data.image-ibm-licensing-catalog
+#     targets:
+#     - select:
+#         name: ibm-licensing-catalog
+#         kind: CatalogSource
+#       fieldPaths:
+#       - spec.image
+#       options:
+#         create: true  
+
+# CatalogSource - ibm-cs-install-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-cs-install-catalog
+    targets:
+    - select:
+        name: ibm-cs-install-catalog-v4-12-0
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# CatalogSource - bts-operator
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-bts-operator
+    targets:
+    - select:
+        name: ibm-bts-operator-catalog-v3-35
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# CatalogSource - ibm-iam-operator-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-iam-operator-catalog
+    targets:
+    - select:
+        name: ibm-iam-operator-catalog-4-11-0
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+      
+# CatalogSource - ibm-zen-operator-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-zen-operator-catalog
+    targets:
+    - select:
+        name: ibm-zen-operator-catalog-6-1-0
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+  
+# CatalogSource - ibm-events-operator-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-ibm-events-operator-catalog
+    targets:
+    - select:
+        name: ibm-events-operator-catalog-v5-1-0
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  
+
+# CatalogSource - cloud-native-postgresql-catalog
+  - source:
+      name: bai-operator-env
+      kind: ConfigMap
+      fieldPath: data.image-cloud-native-postgresql-catalog
+    targets:
+    - select:
+        name: cloud-native-postgresql-catalog
+        kind: CatalogSource
+      fieldPaths:
+      - spec.image
+      options:
+        create: true  

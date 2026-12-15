@@ -1,0 +1,51 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ICP4ACluster
+
+replacements:
+#############################################
+#initialize_configuration - ic_css_creation values 
+#############################################
+#initialize_configuration.ic_css_creation - object_store_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_css_index_area_0_object_store_name
+      options:
+        create: true 
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_css_index_area.0.object_store_name
+      options:
+        create: true 
+#initialize_configuration.ic_enable_cbr - index_area_name
+  - source:
+      name: kustomize-filenet-env-map
+      kind: ConfigMap
+      fieldPath: data.initialize_configuration_ic_css_index_area_0_index_area_name
+      options:
+        create: true 
+    targets:
+    - select:
+        name: icp4adeploy01
+        kind: ICP4ACluster
+      fieldPaths: 
+      - spec.initialize_configuration.ic_css_index_area.0.index_area_name
+      options:
+        create: true 

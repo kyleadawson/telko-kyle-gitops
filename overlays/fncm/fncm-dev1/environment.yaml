@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################4
+# Core
+# https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-shared-configuration
+  metadata_labels_release: "5.7.0"
+  appVersion: "25.0.0"
+  sc_fncm_license_model: "CP4BA.NonProd" #FNCM.PVUNonProd
+  sc_slow_file_storage_classname: "rook-cephfs"
+  sc_medium_file_storage_classname: "rook-cephfs"
+  sc_fast_file_storage_classname: "rook-cephfs"
+  sc_content_initialization_cpe: "true"
+  sc_content_initialization_ban: "true"
+  sc_content_initialization_css: "true"
+  sc_deployment_profile_size: "small"
+

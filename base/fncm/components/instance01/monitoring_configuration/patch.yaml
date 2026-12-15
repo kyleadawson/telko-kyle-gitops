@@ -1,0 +1,26 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+  labels:
+    app.kubernetes.io/instance: ibm-fncm
+    app.kubernetes.io/managed-by: ibm-fncm
+    app.kubernetes.io/name: ibm-fncm
+    cp4ba.ibm.com/backup-type: mandatory
+spec:
+  ##########################################################################
+  ## This section contains the monitoring  for all FNCM components#
+  ##########################################################################
+  # monitoring_configuration:
+  #   mon_enable_plugin_pch: true
+  #   mon_enable_plugin_mbean: true
+  #   collectd_disable_host_monitoring: false

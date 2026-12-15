@@ -1,0 +1,61 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: fncm-redeploy-operator
+  namespace: @NAMESPACE@
+spec:
+  params:
+    - default: ""
+      description: Secret that stores values
+      name: SECRET
+      type: string
+    - default: "telko-pipelines"
+      description: Namespace where Secret is located
+      name: SECRET_NAMESPACE
+      type: string
+    - default: ""
+      description: The Case version to deploy
+      name: OPERATOR_VERSION
+    - default: ""
+      description: Namespace where the operator be deployed to
+      name: NAMESPACE
+      type: string
+    - default: 'No'
+      description: GitOps Application Yaml(optional)
+      name: GITOPS_APP_YAML
+      type: string      
+  tasks:
+    - name: fncm-delete-operator
+      params:
+        - name: SECRET
+          value: "$(params.SECRET)"
+        - name: SECRET_NAMESPACE
+          value: "$(params.SECRET_NAMESPACE)"
+        - name: OPERATOR_VERSION
+          value: "$(params.OPERATOR_VERSION)"
+        - name: NAMESPACE
+          value: "$(params.NAMESPACE)"
+        - name: GITOPS_APP_YAML
+          value: "$(params.GITOPS_APP_YAML)"
+      taskRef:
+        kind: Task
+        name: fncm-delete-operator-task
+    - name: fncm-deploy-operator
+      runAfter:
+        - fncm-delete-operator    
+      params:
+        - name: SECRET
+          value: "$(params.SECRET)"
+        - name: SECRET_NAMESPACE
+          value: "$(params.SECRET_NAMESPACE)"
+        - name: OPERATOR_VERSION
+          value: "$(params.OPERATOR_VERSION)"
+        - name: NAMESPACE
+          value: "$(params.NAMESPACE)"
+        - name: IBM_ENTITLEMENT_KEY
+          value: "$(params.IBM_ENTITLEMENT_KEY)"
+        - name: GITOPS_APP_YAML
+          value: "$(params.GITOPS_APP_YAML)"
+      taskRef:
+        kind: Task
+        name: fncm-deploy-operator-task

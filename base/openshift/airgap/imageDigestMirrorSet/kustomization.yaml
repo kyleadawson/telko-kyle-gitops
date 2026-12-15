@@ -1,0 +1,82 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2026. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+ - base.yaml
+
+patches:
+  - path: patch.yaml
+    target:
+      kind: ImageDigestMirrorSet
+
+replacements:
+##############################################
+#  ImageDigestMirrorSet - cp 
+############################################# 
+#imageDigestMirrors - mirrorSourcePolicy 
+  # - source:
+  #    name: kustomize-airgap-env-map
+  #    kind: ConfigMap
+  #    fieldPath: data.mirror_cp  
+  #   targets:
+  #   - select:
+  #       name: cp4ba-image-digest-mirror-set
+  #       kind: ImageDigestMirrorSet
+  #     fieldPaths: 
+  #       - spec.imageDigestMirrors.0.mirrorSourcePolicy
+  #     options:
+  #       create: true  
+
+#ImageDigestMirrorSet - Mirrors 
+  - source:
+     name: kustomize-airgap-env-map
+     kind: ConfigMap
+     fieldPath: data.mirror_cp 
+    targets:
+    - select:
+        name: cp4ba-image-digest-mirror-set
+        kind: ImageDigestMirrorSet
+      fieldPaths: 
+        - spec.imageDigestMirrors.0.mirrors.0
+      options:
+        create: true  
+
+##############################################
+#  imageDigestMirrors - cpopen
+############################################# 
+#imageDigestMirrors - mirrorSourcePolicy 
+  # - source:
+  #    name: kustomize-airgap-env-map
+  #    kind: ConfigMap
+  #    fieldPath: data.mirror_cpopen 
+  #   targets:
+  #   - select:
+  #       name: cp4ba-image-digest-mirror-set
+  #       kind: ImageDigestMirrorSet
+  #     fieldPaths: 
+  #       - spec.imageDigestMirrors.1.mirrorSourcePolicy
+  #     options:
+  #       create: true  
+#imageDigestMirrors - Mirrors 
+  - source:
+     name: kustomize-airgap-env-map
+     kind: ConfigMap
+     fieldPath: data.mirror_cpopen
+    targets:
+    - select:
+        name: cp4ba-image-digest-mirror-set
+        kind: ImageDigestMirrorSet
+      fieldPaths: 
+        - spec.imageDigestMirrors.1.mirrors.0
+      options:
+        create: true  
+        

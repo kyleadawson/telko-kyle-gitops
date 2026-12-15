@@ -1,0 +1,68 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cp4ba-decisions-dev1
+
+resources:
+#  - operators
+#Environment Override Values
+ - environment.yaml
+ - environment_ldap.yaml
+ - environment_odm.yaml
+ - environment_bai.yaml
+
+#Base Files
+ - ../../../base/cp4ba
+
+generatorOptions:
+ disableNameSuffixHash: true 
+      
+components:
+#Required
+  - ../../../base/cp4ba/components/instance01/core
+  - ../../../base/cp4ba/components/instance01/core/debug
+  - ../../../base/cp4ba/components/instance01/shared_configuration
+  # - ../../../base/cp4ba/components/instance01/shared_configuration/routes
+  - ../../../base/cp4ba/components/instance01/shared_configuration/debug
+  - ../../../base/cp4ba/components/instance01/ldap_configuration
+  - ../../../base/cp4ba/components/instance01/ldap_configuration/tds
+
+#Optional
+  # - sc_deployment_hostname_suffix
+
+#Operational Decision Management 
+  - ../../../base/cp4ba/components/instance01/odm_configuration
+#decisionServerRuntime
+  - ../../../base/cp4ba/components/instance01/odm_configuration/decisionServerRuntime
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionServerRuntime/tunning
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionServerRuntime/autoscaling
+#decisionServerConsole
+  - ../../../base/cp4ba/components/instance01/odm_configuration/decisionServerConsole
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionServerConsole/tunning
+#decisionRunner
+  - ../../../base/cp4ba/components/instance01/odm_configuration/decisionRunner
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionRunner/tunning  
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionRunner/autoscaling
+#decisionCenter
+  - ../../../base/cp4ba/components/instance01/odm_configuration/decisionCenter
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionCenter/tunning
+  # - ../../../base/cp4ba/components/instance01/odm_configuration/decisionCenter/autoscaling
+
+#BAI  - IBM Business Automation Insights
+######################################################################
+  - ../../../base/cp4ba/components/instance01/bai_configuration
+  - ../../../base/cp4ba/components/instance01/bai_configuration/odm
+  # - ../../../base/cp4ba/components/instance01/bai_configuration/odm/tunning
+
+#Secrets  
+######################################################################
+  - secrets/instance01

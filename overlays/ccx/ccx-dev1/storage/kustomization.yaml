@@ -1,0 +1,401 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+generatorOptions:
+ disableNameSuffixHash: true 
+ 
+#Sealed Secrets
+#############################################
+resources:
+  # - pvc/cmis.yaml
+  # - pvc/cpe.yaml
+  # - pvc/css.yaml
+  # - pvc/es.yaml
+  # - pvc/graphql.yaml
+  - pvc/iccsap.yaml
+  # - pvc/icn.yaml
+  # - pvc/ier.yaml
+  # - pvc/tm.yaml
+
+replacements:
+#####  CMIS     ################    
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false       
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false 
+#####  CPE      ################        
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#filestore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-filestore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#icmrulesstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-icmrulesstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false
+#textextstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-textextstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false      
+#textextstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-textextstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#bootstrapstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-bootstrapstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#fnlogstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: cmis-fnlogstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false
+#####  CSS       ################        
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: css-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: css-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#tempstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: css-tempstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#indexstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: css-indexstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false
+#customstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: css-customstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false      
+#####  ES       ################        
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: es-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: es-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#####  Graphql  ################        
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: graphql-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: graphql-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#####  ICN      ################        
+#cfgstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-cfgstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#pluginstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-pluginstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#vw-cachestore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-vw-cachestore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false
+#vw-logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-vw-logstore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false      
+#asperastore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: icn-asperastore
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false   
+#####  IER      ################        
+#instance
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: ier-instance
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false 
+#####  ICCSAP   ################        
+#instance
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: iccsap-instance-pvc
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false 
+#logstore
+  - source:
+      name: kustomize-env-map
+      kind: ConfigMap
+      fieldPath: data.sc_fast_file_storage_classname
+    targets:
+    - select:
+        name: iccsap-logstore-pvc
+        kind: PersistentVolumeClaim
+      fieldPaths: 
+      - spec.storageClassName
+      options:
+        create: false 

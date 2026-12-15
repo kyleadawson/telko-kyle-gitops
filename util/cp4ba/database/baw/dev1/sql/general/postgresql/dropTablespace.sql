@@ -1,0 +1,6 @@
+DROP TABLESPACE icndb1_tbs;
+DROP TABLESPACE bawdocs_tbs;
+DROP TABLESPACE bawdos_tbs;
+DROP TABLESPACE bawtos_tbs;
+DROP TABLESPACE gcddb1_tbs;
+

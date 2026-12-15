@@ -1,0 +1,22 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Carlos Rueda carlos.rueda.carrasco@ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  ecm_configuration:
+    ####################################
+    ## Start of configuration for CPE ##
+    ####################################
+    cpe:
+      cpe_production_setting:
+        custom_configmap:
+          - name: "OVERRIDE"

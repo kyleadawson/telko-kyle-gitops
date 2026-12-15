@@ -1,0 +1,36 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: FNCMCluster
+metadata:
+  name: fncmdeploy01
+spec:
+  content_optional_components:
+    tm: true
+  ecm_configuration:
+#https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-task-manager-parameters
+    tm:
+      # replica_count: 1
+    #   image:
+    #     repository: cp.icr.io/cp/cp4a/fncm/taskmgr
+    #   tm_production_setting:
+    #   monitor_enabled: false
+    #   logging_enabled: false
+    #   collectd_enable_plugin_write_graphite: false
+    #   datavolume:
+    #     existing_pvc_for_tm_cfgstore: 
+    #       name: "tm-cfgstore"
+    #       size: 1Gi
+    #     existing_pvc_for_tm_logstore: 
+    #       name: "tm-logstore"
+    #       size: 1Gi
+    #     existing_pvc_for_tm_pluginstore: 
+    #       name: "tm-pluginstore"
+    #       size: 1Gi

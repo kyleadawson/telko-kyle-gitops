@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2024. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Carlos Rueda Carrasco carlos.rueda.carrasco@ibm.com
+###############################################################################
+apiVersion: fncm.ibm.com/v1
+kind: ICP4ACluster
+metadata:
+  name: icp4adeploy01
+spec:
+  ###########################################
+  ## Start of configuration for Datasource ##
+  ###########################################
+  datasource_configuration:
+    #######################################################
+    ## Start of configuration for Datasources CPE        ##
+    #######################################################
+    dc_cpe_datasources:
+    - dc_database_type: "OVERRIDE"
+      dc_os_label: "OVERRIDE_WITH_DB_NAME"
+      dc_common_cpe_xa_datasource_name: OVERRIDE
+      dc_common_cpe_datasource_name: OVERRIDE
+      dc_common_conn_name: "OVERRIDE"
+      database_servername: OVERRIDE
+      database_name: "OVERRIDE"
+      database_port: "OVERRIDE"
+      database_ssl_secret_name: ""
+        # dc_oracle_gcd_jdbc_url: "OVERRIDE"

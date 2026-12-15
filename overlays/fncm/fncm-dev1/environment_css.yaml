@@ -1,0 +1,32 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kustomize-css-env-map
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ##########################################
+  # ibm_fncm_cr_instance01.yaml overrides
+  ##########################################
+# https://www.ibm.com/docs/en/filenet-p8-platform/5.7.0?topic=reference-content-search-services-parameters    
+  sc_content_initialization_css: "true"
+  replica_count: "1"                     
+  resources_requests_cpu: ".5"
+  resources_requests_memory: "512Mi"
+  resources_limits_cpu: "2" 
+  resources_limits_memory: "3072Mi"
+
+  ##########################################
+  # initialize_configuration
+  ##########################################
+  initialize_configuration_ic_css_index_area_0_index_area_name: "os1_index_area"
+  initialize_configuration_ic_css_index_area_0_object_store_name: "os1"

@@ -1,0 +1,25 @@
+###############################################################################
+##
+##Licensed Materials - Property of IBM
+##
+##(C) Copyright IBM Corp. 2025. All Rights Reserved.
+##
+## IBM Expert Labs
+## Author - Kyle Dawson kyle.dawson@us.ibm.com
+###############################################################################
+apiVersion: bai.ibm.com/v1
+kind: InsightsEngine
+metadata:
+  name: baideployment01
+spec:
+  ##############################################################################
+  ########      IBM Business Automation Insights (BAI) configuration    ########
+  ##############################################################################
+  bai_configuration:
+    navigator:
+      install: true
+      # image:
+      #   repository: cp.icr.io/cp/cp4a/bai/bai-flink
+      #   tag: "24.0.1"
+      # recovery_path: ""
+      # parallelism: 2

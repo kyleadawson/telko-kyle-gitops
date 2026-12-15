@@ -1,0 +1,24 @@
+################################################################################
+#
+# Licensed Materials - Property of IBM
+#
+# (C) Copyright IBM Corp. 2019. All Rights Reserved.
+#
+# US Government Users Restricted Rights - Use, duplication or
+# disclosure restricted by GSA ADP Schedule Contract with IBM Corp.
+#
+###############################################################################
+# IBM License Manager 4.2.6
+apiVersion: operators.coreos.com/v1alpha1
+kind: CatalogSource
+metadata:
+  name: ibm-licensing-catalog
+  namespace: ibm-licensing
+spec:
+  displayName: ibm-licensing-4.2.6
+  publisher: IBM
+  image: icr.io/cpopen/ibm-licensing-catalog@sha256:1879e043a7ea901c4e0568f73d3c840ed72e5ed403c82910446ed156777cd48e
+  sourceType: grpc
+  updateStrategy:
+    registryPoll:
+      interval: 45m
