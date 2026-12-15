@@ -100,18 +100,18 @@ replacements:
       options:
         create: true  
 #instance01-database_ssl_secret_name - dc_oracle_icn_jdbc_url
-  - source:
-      name: kustomize-filenet-env-map
-      kind: ConfigMap
-      fieldPath: data.dc_icn_ddc_oracle_icn_jdbc_url
-    targets:
-    - select:
-        name: icp4adeploy01
-        kind: ICP4ACluster
-      fieldPaths: 
-      - spec.datasource_configuration.dc_icn_datasource.dc_oracle_icn_jdbc_url
-      options:
-        create: true  
+  # - source:
+  #     name: kustomize-filenet-env-map
+  #     kind: ConfigMap
+  #     fieldPath: data.dc_icn_ddc_oracle_icn_jdbc_url
+  #   targets:
+  #   - select:
+  #       name: icp4adeploy01
+  #       kind: ICP4ACluster
+  #     fieldPaths: 
+  #     - spec.datasource_configuration.dc_icn_datasource.dc_oracle_icn_jdbc_url
+  #     options:
+  #       create: true  
 
         
         
